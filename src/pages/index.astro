@@ -11,36 +11,50 @@ const syncedLabel = syncedAt ? syncedAt.slice(0, 10) : null;
 
 <BaseLayout>
   <section id="sobre" class="intro" aria-labelledby="sobre-heading">
-    <p class="intro-kicker mono">{SITE.handle} · {SITE.location}</p>
-    <h1 id="sobre-heading">{SITE.name}</h1>
+    <div class="intro-layout">
+      <div class="intro-content">
+        <p class="intro-kicker mono">{SITE.handle} · {SITE.location}</p>
+        <h1 id="sobre-heading">{SITE.name}</h1>
 
-    <div class="prose intro-prose">
-      <p>
-        Sou desenvolvedor de software com foco em construir ferramentas objetivas, sistemas confiáveis e produtos que resolvem problemas concretos sem complexidade artificial.
-      </p>
-      <p>
-        Atuo do backend e infraestrutura self-hosted até aplicações web, mobile e integração com dispositivos de borda (edge) e visão computacional no setor agro. Tenho preferência por arquiteturas enxutas — como binários únicos em Go com SQLite embutido, APIs bem tipadas em TypeScript/Python e fluxos offline-first quando o ambiente exige resiliência.
-      </p>
-    </div>
+        <div class="prose intro-prose">
+          <p>
+            Sou desenvolvedor de software com foco em construir ferramentas objetivas, sistemas confiáveis e produtos que resolvem problemas concretos sem complexidade artificial.
+          </p>
+          <p>
+            Atuo do backend e infraestrutura self-hosted até aplicações web, mobile e integração com dispositivos de borda (edge) e visão computacional no setor agro. Tenho preferência por arquiteturas enxutas — como binários únicos em Go com SQLite embutido, APIs bem tipadas em TypeScript/Python e fluxos offline-first quando o ambiente exige resiliência.
+          </p>
+        </div>
 
-    <div class="intro-links mono">
-      <a href="#projetos">Ver projetos ↓</a>
-      <span aria-hidden="true">·</span>
-      <a href="/blog">Blog →</a>
-      <span aria-hidden="true">·</span>
-      <a href={SITE.links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <span aria-hidden="true">·</span>
-      <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-      {
-        SITE.email && (
-          <>
-            <span aria-hidden="true">·</span>
-            <a href={`mailto:${SITE.email}`}>E-mail</a>
-          </>
-        )
-      }
-      <span aria-hidden="true">·</span>
-      <a href={SITE.links.rss}>RSS</a>
+        <div class="intro-links mono">
+          <a href="#projetos">Ver projetos ↓</a>
+          <span aria-hidden="true">·</span>
+          <a href="/blog">Blog →</a>
+          <span aria-hidden="true">·</span>
+          <a href={SITE.links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <span aria-hidden="true">·</span>
+          <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          {
+            SITE.email && (
+              <>
+                <span aria-hidden="true">·</span>
+                <a href={`mailto:${SITE.email}`}>E-mail</a>
+              </>
+            )
+          }
+          <span aria-hidden="true">·</span>
+          <a href={SITE.links.rss}>RSS</a>
+        </div>
+      </div>
+
+      <img
+        src="/images/felipe-takahashi.jpg"
+        alt="Foto de Felipe Takahashi"
+        class="intro-avatar"
+        width="136"
+        height="136"
+        loading="eager"
+        decoding="async"
+      />
     </div>
   </section>
 
@@ -123,6 +137,30 @@ const syncedLabel = syncedAt ? syncedAt.slice(0, 10) : null;
 
   .intro {
     margin-bottom: 3rem;
+  }
+
+  .intro-layout {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.75rem;
+  }
+
+  .intro-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .intro-avatar {
+    width: 136px;
+    height: 136px;
+    flex-shrink: 0;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    margin-top: 0.25rem;
   }
 
   .intro-kicker {
@@ -283,6 +321,17 @@ const syncedLabel = syncedAt ? syncedAt.slice(0, 10) : null;
   }
 
   @media (max-width: 560px) {
+    .intro-layout {
+      flex-direction: column-reverse;
+      gap: 1.15rem;
+    }
+
+    .intro-avatar {
+      width: 96px;
+      height: 96px;
+      margin-top: 0;
+    }
+
     .toolbox-grid {
       grid-template-columns: 1fr;
     }
