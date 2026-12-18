@@ -1,0 +1,177 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { SITE } from '@/data/site';
+import { calculateReadingTime, formatDateLongBR, type BlogPost } from '@/utils/blog';
+
+interface Props {
+  post: BlogPost;
+  prevPost?: BlogPost | null;
+  nextPost?: BlogPost | null;
+}
+
+const { post, prevPost = null, nextPost = null } = Astro.props;
+const { title, description, pubDate, updatedDate, tags } = post.data;
+const readingTime = calculateReadingTime(post.body);
+---
+
+<BaseLayout
+  title={`${title} · ${SITE.name}`}
+  description={description}
+  type="article"
+  publishedTime={pubDate}
+>
+  <article>
+    <header class="post-header">
+      <div class="post-meta-line mono">
+        <time datetime={pubDate.toISOString()}>{formatDateLongBR(pubDate)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{readingTime} min de leitura</span>
+        {
+          updatedDate && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>
+                Atualizado em <time datetime={updatedDate.toISOString()}>{formatDateLongBR(updatedDate)}</time>
+              </span>
+            </>
+          )
+        }
+      </div>
+
+      <h1>{title}</h1>
+      <p class="post-description">{description}</p>
+
+      {
+        tags.length > 0 && (
+          <ul class="tag-list" aria-label="Tags do artigo">
+            {tags.map((tag) => (
+              <li>
+                <a class="tag-pill" href={`/blog/tags/${encodeURIComponent(tag)}`}>
+                  #{tag}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </header>
+
+    <div class="prose">
+      <slot />
+    </div>
+
+    <nav class="post-nav" aria-label="Navegação entre artigos">
+      <div class="post-nav-links">
+        <div class="post-nav-item">
+          {
+            prevPost && (
+              <a href={`/blog/${prevPost.id}`}>
+                <span class="nav-label mono">← Anterior</span>
+                <span class="nav-title">{prevPost.data.title}</span>
+              </a>
+            )
+          }
+        </div>
+        <div class="post-nav-item post-nav-next">
+          {
+            nextPost && (
+              <a href={`/blog/${nextPost.id}`}>
+                <span class="nav-label mono">Próximo →</span>
+                <span class="nav-title">{nextPost.data.title}</span>
+              </a>
+            )
+          }
+        </div>
+      </div>
+
+      <p class="back-blog mono">
+        <a href="/blog">← Todos os artigos</a>
+      </p>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .post-header {
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .post-meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .post-description {
+    font-size: 1.04rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .post-nav {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .post-nav-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .post-nav-item a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    text-decoration: none;
+  }
+
+  .post-nav-next {
+    text-align: right;
+  }
+
+  .nav-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .nav-title {
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  .post-nav-item a:hover .nav-title {
+    color: var(--accent);
+  }
+
+  .back-blog {
+    margin: 0;
+    font-size: 0.82rem;
+  }
+
+  .back-blog a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .back-blog a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 540px) {
+    .post-nav-links {
+      grid-template-columns: 1fr;
+    }
+
+    .post-nav-next {
+      text-align: left;
+    }
+  }
+</style>

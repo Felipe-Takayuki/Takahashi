@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout title={`404 · ${SITE.name}`} description="Página não encontrada.">
+  <section class="not-found">
+    <p class="code mono">404</p>
+    <h1>Página não encontrada</h1>
+    <p class="muted">
+      O endereço solicitado não existe ou foi movido. Você pode voltar para uma das seções principais:
+    </p>
+    <nav class="quick-links mono" aria-label="Links de recuperação">
+      <a href="/">Início</a>
+      <a href="/projetos">Projetos</a>
+      <a href="/blog">Blog</a>
+      <a href="/sobre">Sobre</a>
+    </nav>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: 3rem;
+  }
+
+  .code {
+    font-size: 0.9rem;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+  }
+
+  .quick-links a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .quick-links a:hover {
+    text-decoration: underline;
+  }
+</style>

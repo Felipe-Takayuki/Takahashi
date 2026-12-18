@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    rect { fill: #FAF9F6; stroke: #E4E1D8; }
+    text { fill: #181816; }
+    .dot { fill: #2A6B5C; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #141615; stroke: #2A2F2C; }
+      text { fill: #EAECE9; }
+      .dot { fill: #7FBBB3; }
+    }
+  </style>
+  <rect x="1" y="1" width="30" height="30" rx="5" stroke-width="1.5" />
+  <text
+    x="14.5"
+    y="21"
+    text-anchor="middle"
+    font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+    font-size="14"
+    font-weight="700"
+    letter-spacing="-0.5"
+  >FT</text>
+  <circle class="dot" cx="25" cy="21" r="2.2" />
+</svg>

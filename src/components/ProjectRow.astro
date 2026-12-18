@@ -1,0 +1,160 @@
+---
+import type { EnrichedProject } from '@/utils/projects';
+
+interface Props {
+  project: EnrichedProject;
+}
+
+const { project } = Astro.props;
+const { entry, primaryLanguage, totalStars, githubUrl } = project;
+const { title, summary, category, visibility, year, stack } = entry.data;
+const isPrivate = visibility === 'private';
+---
+
+<article class="project-row" data-category={category}>
+  <div class="project-top">
+    <div class="project-heading">
+      <h3 class="project-title">
+        <a href={`/projetos/${entry.id}`}>{title}</a>
+      </h3>
+      <span class="project-year mono">{year}</span>
+    </div>
+
+    <div class="project-badges">
+      {
+        isPrivate ? (
+          <span class="badge badge--accent">Privado</span>
+        ) : (
+          primaryLanguage && <span class="badge">{primaryLanguage}</span>
+        )
+      }
+      <span class="badge">{category}</span>
+    </div>
+  </div>
+
+  <p class="project-summary">{summary}</p>
+
+  <div class="project-bottom">
+    <ul class="project-stack mono" aria-label="Tecnologias">
+      {stack.slice(0, 5).map((item) => <li>{item}</li>)}
+    </ul>
+
+    <div class="project-actions mono">
+      {
+        !isPrivate && totalStars > 0 && (
+          <span class="stars" title="Estrelas no GitHub">
+            ★ {totalStars}
+          </span>
+        )
+      }
+      {
+        githubUrl && (
+          <a href={githubUrl} target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>
+
+<style>
+  .project-row {
+    padding-block: 1.15rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .project-row[hidden] {
+    display: none;
+  }
+
+  .project-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .project-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+  }
+
+  .project-title {
+    margin: 0;
+    font-size: 1.04rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .project-title a {
+    text-decoration: none;
+  }
+
+  .project-title a:hover {
+    color: var(--accent);
+  }
+
+  .project-year {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .project-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .project-summary {
+    margin: 0 0 0.65rem;
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .project-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  .project-stack li::before {
+    content: '#';
+    color: var(--border);
+    margin-right: 0.15rem;
+  }
+
+  .project-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .project-actions a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .project-actions a:hover {
+    text-decoration: underline;
+  }
+</style>

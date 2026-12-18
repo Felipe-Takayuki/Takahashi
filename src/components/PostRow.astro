@@ -1,0 +1,70 @@
+---
+import { calculateReadingTime, formatDateISO, type BlogPost } from '@/utils/blog';
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const readingTime = calculateReadingTime(post.body);
+const dateStr = formatDateISO(post.data.pubDate);
+---
+
+<article class="post-row">
+  <time class="post-date mono" datetime={post.data.pubDate.toISOString()}>
+    {dateStr}
+  </time>
+  <div class="post-main">
+    <a href={`/blog/${post.id}`} class="post-title">{post.data.title}</a>
+    <span class="post-meta mono">{readingTime} min</span>
+  </div>
+</article>
+
+<style>
+  .post-row {
+    display: grid;
+    grid-template-columns: 6.75rem 1fr;
+    align-items: baseline;
+    gap: 0.35rem 1rem;
+    padding-block: 0.78rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .post-date {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .post-main {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .post-title {
+    font-size: 0.98rem;
+    font-weight: 500;
+    text-decoration: none;
+    line-height: 1.45;
+  }
+
+  .post-title:hover {
+    color: var(--accent);
+  }
+
+  .post-meta {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 540px) {
+    .post-row {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+</style>
