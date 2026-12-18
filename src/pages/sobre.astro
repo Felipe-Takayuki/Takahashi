@@ -22,7 +22,9 @@ import { SITE } from '@/data/site';
       <p>
         Atuo do backend e infraestrutura self-hosted até aplicações web, mobile e integração com dispositivos de borda (edge) e visão computacional no setor agro. Tenho preferência por arquiteturas enxutas — como binários únicos em Go com SQLite embutido, APIs bem tipadas em TypeScript/Python e fluxos offline-first quando o ambiente exige resiliência.
       </p>
+    </div>
 
+    <section class="about-section">
       <h2>Formação</h2>
       <ul class="edu-list">
         {
@@ -36,7 +38,9 @@ import { SITE } from '@/data/site';
           ))
         }
       </ul>
+    </section>
 
+    <section class="about-section">
       <h2>Ferramentas e Stack</h2>
       <div class="toolbox-grid">
         {
@@ -44,18 +48,22 @@ import { SITE } from '@/data/site';
             <section class="toolbox-card">
               <h3 class="toolbox-title mono">{group.group}</h3>
               <ul class="toolbox-items mono">
-                {group.items.map((item) => <li>{item}</li>)}
+                {group.items.map((item) => (
+                  <li>{item}</li>
+                ))}
               </ul>
             </section>
           ))
         }
       </div>
+    </section>
 
+    <section class="about-section">
       <h2>Contato e Links</h2>
-      <p>
+      <p class="contact-lead">
         Você pode acompanhar meus repositórios públicos, contribuições e textos pelos canais abaixo:
       </p>
-      <ul>
+      <ul class="contact-list">
         <li>
           <strong>GitHub:</strong>{' '}
           <a href={SITE.links.github} target="_blank" rel="noopener noreferrer">
@@ -79,7 +87,7 @@ import { SITE } from '@/data/site';
           <strong>Feed RSS:</strong> <a href={SITE.links.rss}>/rss.xml</a>
         </li>
       </ul>
-    </div>
+    </section>
   </article>
 </BaseLayout>
 
@@ -97,19 +105,31 @@ import { SITE } from '@/data/site';
     margin-bottom: 0;
   }
 
+  .about-section {
+    margin-top: 2.25rem;
+  }
+
+  .about-section h2 {
+    font-size: 1.1875rem;
+    margin: 0 0 0.85rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
   .edu-list {
     list-style: none;
-    padding-left: 0 !important;
+    padding: 0;
+    margin: 0;
   }
 
   .edu-list li {
-    padding-block: 0.5rem;
+    padding-block: 0.6rem;
     border-bottom: 1px solid var(--border);
   }
 
   .edu-meta {
     display: inline-block;
-    margin-left: 0.4rem;
+    margin-left: 0.35rem;
     font-size: 0.78rem;
     color: var(--text-muted);
   }
@@ -117,38 +137,80 @@ import { SITE } from '@/data/site';
   .toolbox-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    margin-top: 1rem !important;
+    gap: 0.9rem;
   }
 
   .toolbox-card {
-    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.1rem;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--surface);
   }
 
   .toolbox-title {
-    margin: 0 0 0.55rem !important;
-    font-size: 0.78rem !important;
+    margin: 0 0 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     color: var(--text-muted);
   }
 
   .toolbox-items {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem 0.6rem;
+    align-items: center;
+    gap: 0.45rem;
     list-style: none;
-    padding: 0 !important;
-    margin: 0 !important;
-    font-size: 0.78rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  .toolbox-items li {
+    margin: 0;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.76rem;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .contact-lead {
+    margin: 0 0 0.85rem;
+  }
+
+  .contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .contact-list a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-subtle);
+    text-decoration-thickness: 1.5px;
+  }
+
+  .contact-list a:hover {
+    text-decoration-color: var(--accent);
   }
 
   @media (max-width: 560px) {
     .toolbox-grid {
       grid-template-columns: 1fr;
+    }
+
+    .toolbox-items li {
+      white-space: normal;
     }
   }
 </style>
