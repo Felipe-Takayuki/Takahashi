@@ -5,6 +5,8 @@ import '@/styles/global.css';
 
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
+import MinsahBar from '@/components/MinsahBar.astro';
+import GojoStage from '@/components/GojoStage.astro';
 import { SITE } from '@/data/site';
 
 interface Props {
@@ -74,11 +76,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://felipeta
     </script>
   </head>
   <body>
+    <MinsahBar />
     <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
     <Header />
     <main id="conteudo-principal" class="container">
       <slot />
     </main>
     <Footer />
+    <GojoStage />
   </body>
 </html>

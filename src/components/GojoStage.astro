@@ -1,0 +1,467 @@
+<canvas class="gojo-canvas" data-gojo-canvas aria-hidden="true"></canvas>
+<div class="gojo-caption kanji" data-gojo-caption aria-hidden="true"></div>
+<div class="gojo-reduced-vignette" data-gojo-vignette aria-hidden="true"></div>
+
+<style>
+  .gojo-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .gojo-caption {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 1000;
+    font-size: clamp(1rem, 2.2vw, 1.3rem);
+    letter-spacing: 0.16em;
+    color: var(--text);
+    opacity: 0;
+    white-space: nowrap;
+    user-select: none;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.22);
+    transition: opacity 0.24s ease;
+  }
+
+  .gojo-caption.is-visible {
+    opacity: 0.82;
+  }
+
+  .gojo-reduced-vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 998;
+    opacity: 0;
+    background: radial-gradient(
+      circle at center,
+      transparent 35%,
+      var(--gojo-purple-subtle) 100%
+    );
+    box-shadow: inset 0 0 48px var(--gojo-purple-subtle);
+  }
+
+  .gojo-reduced-vignette.is-visible {
+    opacity: 1;
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const canvas = document.querySelector('[data-gojo-canvas]');
+    const captionEl = document.querySelector('[data-gojo-caption]');
+    const vignetteEl = document.querySelector('[data-gojo-vignette]');
+    if (!(canvas instanceof HTMLCanvasElement)) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let rafId = null;
+    let captionTimer = null;
+    let hideCaptionTimer = null;
+    let reducedTimer = null;
+    let vw = window.innerWidth;
+    let vh = window.innerHeight;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      vw = window.innerWidth;
+      vh = window.innerHeight;
+      canvas.width = Math.floor(vw * dpr);
+      canvas.height = Math.floor(vh * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function clearCanvas() {
+      ctx.clearRect(0, 0, vw, vh);
+    }
+
+    function stopActiveAnimation() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (captionTimer !== null) {
+        clearTimeout(captionTimer);
+        captionTimer = null;
+      }
+      if (hideCaptionTimer !== null) {
+        clearTimeout(hideCaptionTimer);
+        hideCaptionTimer = null;
+      }
+      if (reducedTimer !== null) {
+        clearTimeout(reducedTimer);
+        reducedTimer = null;
+      }
+      if (captionEl) captionEl.classList.remove('is-visible');
+      if (vignetteEl) vignetteEl.classList.remove('is-visible');
+      clearCanvas();
+    }
+
+    function parseColor(value, fallback) {
+      const raw = (value || '').trim() || fallback;
+      if (raw.startsWith('#')) {
+        const hex = raw.slice(1);
+        const full =
+          hex.length === 3
+            ? hex
+                .split('')
+                .map((c) => c + c)
+                .join('')
+            : hex;
+        const n = parseInt(full, 16);
+        if (!Number.isNaN(n)) {
+          return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+        }
+      }
+      const m = raw.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+      if (m) return [Number(m[1]), Number(m[2]), Number(m[3])];
+      return [124, 58, 237];
+    }
+
+    function rgba(rgb, a) {
+      return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${Math.max(0, Math.min(1, a))})`;
+    }
+
+    function getThemePalette() {
+      const styles = getComputedStyle(document.documentElement);
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      return {
+        isDark,
+        blue: parseColor(styles.getPropertyValue('--taiko-blue'), isDark ? '#60A5FA' : '#1D4ED8'),
+        red: parseColor(styles.getPropertyValue('--taiko-red'), isDark ? '#E54835' : '#B91C1C'),
+        purple: parseColor(
+          styles.getPropertyValue('--gojo-purple'),
+          isDark ? '#A855F7' : '#7C3AED',
+        ),
+        gold: parseColor(styles.getPropertyValue('--taiko-gold'), isDark ? '#D4AF37' : '#9A7B2C'),
+      };
+    }
+
+    function showCaption(text, delayMs, durationMs) {
+      if (!captionEl) return;
+      captionTimer = setTimeout(() => {
+        captionEl.textContent = text;
+        captionEl.classList.add('is-visible');
+        hideCaptionTimer = setTimeout(() => {
+          captionEl.classList.remove('is-visible');
+        }, durationMs);
+      }, delayMs);
+    }
+
+    function drawGlowOrb(x, y, radius, rgb, alpha, trail) {
+      if (trail && trail.length > 1) {
+        for (let i = 0; i < trail.length - 1; i++) {
+          const p = trail[i];
+          const frac = (i + 1) / trail.length;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, radius * 0.48 * frac, 0, Math.PI * 2);
+          ctx.fillStyle = rgba(rgb, alpha * 0.22 * frac);
+          ctx.fill();
+        }
+      }
+
+      const grad = ctx.createRadialGradient(x, y, 0, x, y, radius * 2.4);
+      grad.addColorStop(0, rgba([255, 255, 255], alpha * 0.92));
+      grad.addColorStop(0.28, rgba(rgb, alpha * 0.85));
+      grad.addColorStop(0.65, rgba(rgb, alpha * 0.24));
+      grad.addColorStop(1, rgba(rgb, 0));
+
+      ctx.beginPath();
+      ctx.arc(x, y, radius * 2.4, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+
+    function playHollowPurple() {
+      stopActiveAnimation();
+
+      if (reducedMotionQuery.matches) {
+        if (vignetteEl) vignetteEl.classList.add('is-visible');
+        showCaption('虚式「茈」', 0, 320);
+        reducedTimer = setTimeout(() => {
+          if (vignetteEl) vignetteEl.classList.remove('is-visible');
+          if (captionEl) captionEl.classList.remove('is-visible');
+        }, 350);
+        return;
+      }
+
+      resizeCanvas();
+      const palette = getThemePalette();
+      const cx = vw * 0.5;
+      const cy = vh * 0.5;
+      const startSpread = Math.min(vw * 0.26, 230);
+      const maxRingR = Math.hypot(vw, vh) * 0.56;
+      const totalDuration = 1700;
+
+      const blueOrbit = Array.from({ length: 28 }, (_, i) => ({
+        angle: (i / 28) * Math.PI * 2,
+        dist: 16 + (i % 5) * 6,
+        speed: 0.0055 + (i % 4) * 0.0014,
+        size: 1.2 + (i % 3) * 0.7,
+      }));
+      const redOrbit = Array.from({ length: 28 }, (_, i) => ({
+        angle: (i / 28) * Math.PI * 2 + 0.4,
+        dist: 16 + (i % 5) * 6,
+        speed: -(0.0055 + (i % 4) * 0.0014),
+        size: 1.2 + (i % 3) * 0.7,
+      }));
+      const burstParticles = Array.from({ length: 48 }, (_, i) => {
+        const angle = (i / 48) * Math.PI * 2 + ((i % 3) - 1) * 0.05;
+        const colorChoice = i % 6 === 0 ? palette.blue : i % 6 === 3 ? palette.red : palette.purple;
+        return {
+          angle,
+          speed: 0.42 + (i % 7) * 0.14,
+          size: 1.3 + (i % 3) * 0.85,
+          rgb: colorChoice,
+        };
+      });
+
+      const blueTrail = [];
+      const redTrail = [];
+      const start = performance.now();
+
+      showCaption('虚式「茈」', 540, 880);
+
+      function frame(now) {
+        const elapsed = now - start;
+        if (elapsed >= totalDuration) {
+          stopActiveAnimation();
+          return;
+        }
+
+        clearCanvas();
+
+        if (elapsed < 520) {
+          const p = elapsed / 520;
+          const ease = 1 - Math.pow(1 - p, 2.2);
+          const dist = startSpread * (1 - ease);
+          const spiralAngle = p * Math.PI * 1.15;
+
+          const bx = cx - Math.cos(spiralAngle) * dist;
+          const by = cy - Math.sin(spiralAngle) * dist * 0.55;
+          const rx = cx + Math.cos(spiralAngle) * dist;
+          const ry = cy + Math.sin(spiralAngle) * dist * 0.55;
+
+          blueTrail.push({ x: bx, y: by });
+          redTrail.push({ x: rx, y: ry });
+          if (blueTrail.length > 9) blueTrail.shift();
+          if (redTrail.length > 9) redTrail.shift();
+
+          const orbR = 14 + p * 4;
+          const alpha = Math.min(1, p * 3.5);
+
+          drawGlowOrb(bx, by, orbR, palette.blue, alpha, blueTrail);
+          drawGlowOrb(rx, ry, orbR, palette.red, alpha, redTrail);
+
+          for (let i = 0; i < blueOrbit.length; i++) {
+            const pt = blueOrbit[i];
+            const a = pt.angle + elapsed * pt.speed;
+            const d = pt.dist * (1 - p * 0.45);
+            ctx.beginPath();
+            ctx.arc(bx + Math.cos(a) * d, by + Math.sin(a) * d, pt.size, 0, Math.PI * 2);
+            ctx.fillStyle = rgba(palette.blue, alpha * 0.72);
+            ctx.fill();
+          }
+          for (let i = 0; i < redOrbit.length; i++) {
+            const pt = redOrbit[i];
+            const a = pt.angle + elapsed * pt.speed;
+            const d = pt.dist * (1 - p * 0.45);
+            ctx.beginPath();
+            ctx.arc(rx + Math.cos(a) * d, ry + Math.sin(a) * d, pt.size, 0, Math.PI * 2);
+            ctx.fillStyle = rgba(palette.red, alpha * 0.72);
+            ctx.fill();
+          }
+        } else if (elapsed < 880) {
+          const p = (elapsed - 520) / 360;
+          const pinch = p < 0.55 ? 1 - Math.sin((p / 0.55) * Math.PI) * 0.42 : 1 + (p - 0.55) * 1.1;
+          const coreR = 24 * pinch;
+
+          const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR * 3.2);
+          halo.addColorStop(0, 'rgba(248, 244, 255, 0.96)');
+          halo.addColorStop(0.26, rgba(palette.purple, 0.92));
+          halo.addColorStop(0.6, rgba(palette.purple, 0.34));
+          halo.addColorStop(1, rgba(palette.purple, 0));
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, coreR * 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = halo;
+          ctx.fill();
+
+          if (p < 0.4) {
+            const residual = (0.4 - p) / 0.4;
+            ctx.beginPath();
+            ctx.arc(cx, cy, coreR * 1.8, 0, Math.PI * 2);
+            ctx.strokeStyle = rgba(palette.blue, residual * 0.45);
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+        } else {
+          const p = (elapsed - 880) / 820;
+
+          // Núcleo dissipando suavemente
+          if (p < 0.45) {
+            const coreAlpha = (1 - p / 0.45) * 0.75;
+            const coreGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, 68 * (1 + p));
+            coreGrad.addColorStop(0, rgba([248, 244, 255], coreAlpha));
+            coreGrad.addColorStop(0.35, rgba(palette.purple, coreAlpha * 0.7));
+            coreGrad.addColorStop(1, rgba(palette.purple, 0));
+            ctx.beginPath();
+            ctx.arc(cx, cy, 68 * (1 + p), 0, Math.PI * 2);
+            ctx.fillStyle = coreGrad;
+            ctx.fill();
+          }
+
+          // 3 anéis concêntricos (Vazio Roxo + ressonância de taiko)
+          for (let ring = 0; ring < 3; ring++) {
+            const rp = (p - ring * 0.11) / (1 - ring * 0.11);
+            if (rp <= 0 || rp >= 1) continue;
+            const easeR = 1 - Math.pow(1 - rp, 3);
+            const r = 18 + easeR * maxRingR;
+            const alpha = (1 - rp) * (0.52 - ring * 0.1);
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.strokeStyle = rgba(palette.purple, alpha);
+            ctx.lineWidth = Math.max(1, (3.2 - ring * 0.7) * (1 - rp * 0.6));
+            ctx.stroke();
+          }
+
+          // Partículas finas dissipando
+          const pAlpha = Math.max(0, 1 - p * 1.15);
+          for (let i = 0; i < burstParticles.length; i++) {
+            const pt = burstParticles[i];
+            const dist = 16 + Math.pow(p, 0.72) * maxRingR * pt.speed;
+            const px = cx + Math.cos(pt.angle) * dist;
+            const py = cy + Math.sin(pt.angle) * dist;
+            ctx.beginPath();
+            ctx.arc(px, py, pt.size * (1 - p * 0.45), 0, Math.PI * 2);
+            ctx.fillStyle = rgba(pt.rgb, pAlpha * 0.75);
+            ctx.fill();
+          }
+        }
+
+        rafId = requestAnimationFrame(frame);
+      }
+
+      rafId = requestAnimationFrame(frame);
+    }
+
+    function playDomainExpansion(detail) {
+      if (reducedMotionQuery.matches) return;
+
+      stopActiveAnimation();
+      resizeCanvas();
+
+      const x = typeof detail?.x === 'number' ? detail.x : vw * 0.85;
+      const y = typeof detail?.y === 'number' ? detail.y : 32;
+      const nextTheme = detail?.nextTheme === 'dark' ? 'dark' : 'light';
+      const palette = getThemePalette();
+      const primary = nextTheme === 'dark' ? palette.purple : palette.red;
+      const secondary = nextTheme === 'dark' ? palette.blue : palette.gold;
+      const maxR = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) * 1.05;
+      const totalDuration = 750;
+
+      const rays = Array.from({ length: 32 }, (_, i) => ({
+        angle: (i / 32) * Math.PI * 2 + (i % 2 === 0 ? 0.02 : -0.02),
+        lenRatio: 0.14 + (i % 4) * 0.04,
+      }));
+
+      const start = performance.now();
+      showCaption('領域展開 · 無量空処', 60, 520);
+
+      function frame(now) {
+        const elapsed = now - start;
+        if (elapsed >= totalDuration) {
+          stopActiveAnimation();
+          return;
+        }
+
+        clearCanvas();
+        const p = elapsed / totalDuration;
+        const ease = 1 - Math.pow(1 - p, 3.2);
+        const radius = Math.max(6, ease * maxR);
+        const fade = p < 0.2 ? p / 0.2 : Math.max(0, 1 - (p - 0.2) / 0.8);
+
+        // Horizonte de eventos
+        const ringBand = ctx.createRadialGradient(
+          x,
+          y,
+          Math.max(0, radius - 26),
+          x,
+          y,
+          radius + 14,
+        );
+        ringBand.addColorStop(0, rgba(secondary, 0));
+        ringBand.addColorStop(0.6, rgba(secondary, fade * 0.22));
+        ringBand.addColorStop(0.82, rgba(primary, fade * 0.55));
+        ringBand.addColorStop(1, rgba(primary, 0));
+
+        ctx.beginPath();
+        ctx.arc(x, y, radius + 14, 0, Math.PI * 2);
+        ctx.fillStyle = ringBand;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = rgba(primary, fade * 0.72);
+        ctx.lineWidth = 1.75;
+        ctx.stroke();
+
+        // Linhas radiais sutis de paralaxe espacial
+        for (let i = 0; i < rays.length; i++) {
+          const ray = rays[i];
+          const innerR = Math.max(12, radius * (1 - ray.lenRatio));
+          const outerR = radius * 0.99;
+          ctx.beginPath();
+          ctx.moveTo(x + Math.cos(ray.angle) * innerR, y + Math.sin(ray.angle) * innerR);
+          ctx.lineTo(x + Math.cos(ray.angle) * outerR, y + Math.sin(ray.angle) * outerR);
+          ctx.strokeStyle = rgba(i % 2 === 0 ? primary : secondary, fade * 0.28);
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        rafId = requestAnimationFrame(frame);
+      }
+
+      rafId = requestAnimationFrame(frame);
+    }
+
+    window.addEventListener('resize', () => {
+      if (rafId !== null) resizeCanvas();
+    });
+
+    window.addEventListener('gojo:purple', () => {
+      playHollowPurple();
+    });
+
+    window.addEventListener('gojo:domain', (event) => {
+      const custom = event instanceof CustomEvent ? event.detail : null;
+      playDomainExpansion(custom);
+    });
+
+    window.addEventListener('keydown', (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (event.shiftKey && (event.key === 'G' || event.key === 'g')) {
+        window.dispatchEvent(new CustomEvent('gojo:purple'));
+      }
+    });
+  })();
+</script>

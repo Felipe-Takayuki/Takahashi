@@ -1,12 +1,23 @@
 :root {
-  --bg: #FAF9F6;
-  --surface: #F2F0EA;
-  --border: #E4E1D8;
-  --text: #181816;
-  --text-muted: #5C5B55;
-  --accent: #2A6B5C;
-  --accent-subtle: rgba(42, 107, 92, 0.1);
-  --code-bg: #F2F0EA;
+  /* Pele de tambor (kawa) e tinta sumi */
+  --bg: #FAF7F0;
+  --surface: #F2ECE0;
+  --border: #E2D9C8;
+  --text: #161513;
+  --text-muted: #5C564C;
+
+  /* Paleta Odaiko + Gojo */
+  --taiko-red: #B91C1C;
+  --taiko-red-subtle: rgba(185, 28, 28, 0.1);
+  --taiko-blue: #1D4ED8;
+  --taiko-blue-subtle: rgba(29, 78, 216, 0.1);
+  --gojo-purple: #7C3AED;
+  --gojo-purple-subtle: rgba(124, 58, 237, 0.12);
+  --taiko-gold: #9A7B2C;
+
+  --accent: var(--taiko-red);
+  --accent-subtle: var(--taiko-red-subtle);
+  --code-bg: #F2ECE0;
 
   --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -16,14 +27,24 @@
 }
 
 [data-theme='dark'] {
-  --bg: #141615;
-  --surface: #1C1F1D;
-  --border: #2A2F2C;
-  --text: #EAECE9;
-  --text-muted: #98A09A;
-  --accent: #7FBBB3;
-  --accent-subtle: rgba(127, 187, 179, 0.12);
-  --code-bg: #1C1F1D;
+  /* Traje Eisa / carvão profundo */
+  --bg: #0D0D10;
+  --surface: #15151A;
+  --border: #262630;
+  --text: #EFECE6;
+  --text-muted: #9A98A3;
+
+  --taiko-red: #E54835;
+  --taiko-red-subtle: rgba(229, 72, 53, 0.14);
+  --taiko-blue: #60A5FA;
+  --taiko-blue-subtle: rgba(96, 165, 250, 0.14);
+  --gojo-purple: #A855F7;
+  --gojo-purple-subtle: rgba(168, 85, 247, 0.16);
+  --taiko-gold: #D4AF37;
+
+  --accent: var(--taiko-red);
+  --accent-subtle: var(--taiko-red-subtle);
+  --code-bg: #15151A;
 }
 
 *,
@@ -132,6 +153,63 @@ p {
 
 .muted {
   color: var(--text-muted);
+}
+
+.kanji {
+  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', Georgia, serif;
+}
+
+.byou-rule {
+  position: relative;
+  border-bottom: 1px solid var(--border);
+}
+
+.byou-rule::before,
+.byou-rule::after {
+  content: '';
+  position: absolute;
+  bottom: -2.5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--taiko-gold);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.byou-rule::before {
+  left: 0;
+}
+
+.byou-rule::after {
+  right: 0;
+}
+
+/* Expansão de Domínio via View Transitions API */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+@keyframes taiko-ripple {
+  0% {
+    box-shadow: 0 0 0 0 var(--taiko-red-subtle);
+  }
+  70% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
 }
 
 .section-header {
@@ -351,5 +429,6 @@ p {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

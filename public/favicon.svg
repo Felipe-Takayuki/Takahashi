@@ -1,23 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <style>
-    rect { fill: #FAF9F6; stroke: #E4E1D8; }
-    text { fill: #181816; }
-    .dot { fill: #2A6B5C; }
+    .bg { fill: #FAF7F0; stroke: #E2D9C8; }
+    .tomoe { fill: #B91C1C; }
     @media (prefers-color-scheme: dark) {
-      rect { fill: #141615; stroke: #2A2F2C; }
-      text { fill: #EAECE9; }
-      .dot { fill: #7FBBB3; }
+      .bg { fill: #0D0D10; stroke: #262630; }
+      .tomoe { fill: #E54835; }
     }
   </style>
-  <rect x="1" y="1" width="30" height="30" rx="5" stroke-width="1.5" />
-  <text
-    x="14.5"
-    y="21"
-    text-anchor="middle"
-    font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
-    font-size="14"
-    font-weight="700"
-    letter-spacing="-0.5"
-  >FT</text>
-  <circle class="dot" cx="25" cy="21" r="2.2" />
+  <circle class="bg" cx="50" cy="50" r="46" stroke-width="4" />
+  <g class="tomoe">
+    <path d="M 49.17 36.47 A 11.50 11.50 0 1 1 59.87 19.10 C 69.18 23.65 72.88 56.62 52.81 53.12 C 63.43 50.16 54.02 35.59 49.17 36.47 Z" />
+    <path transform="rotate(120 50 50)" d="M 49.17 36.47 A 11.50 11.50 0 1 1 59.87 19.10 C 69.18 23.65 72.88 56.62 52.81 53.12 C 63.43 50.16 54.02 35.59 49.17 36.47 Z" />
+    <path transform="rotate(240 50 50)" d="M 49.17 36.47 A 11.50 11.50 0 1 1 59.87 19.10 C 69.18 23.65 72.88 56.62 52.81 53.12 C 63.43 50.16 54.02 35.59 49.17 36.47 Z" />
+  </g>
 </svg>

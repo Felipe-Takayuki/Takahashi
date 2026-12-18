@@ -1,0 +1,50 @@
+---
+const patternId = 'minsah-okinawa-pattern';
+---
+
+<div class="minsah-bar" aria-hidden="true">
+  <svg class="minsah-svg" width="100%" height="4" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id={patternId} width="64" height="4" patternUnits="userSpaceOnUse">
+        <!-- Motivo tradicional 5 (Itsu) -->
+        <rect class="minsah-red" x="2" y="0" width="4" height="2" />
+        <rect class="minsah-red" x="10" y="0" width="4" height="2" />
+        <rect class="minsah-red" x="18" y="0" width="4" height="2" />
+        <rect class="minsah-red" x="6" y="2" width="4" height="2" />
+        <rect class="minsah-red" x="14" y="2" width="4" height="2" />
+
+        <!-- Motivo tradicional 4 (Yo) -->
+        <rect class="minsah-blue" x="34" y="0" width="4" height="2" />
+        <rect class="minsah-blue" x="42" y="0" width="4" height="2" />
+        <rect class="minsah-blue" x="38" y="2" width="4" height="2" />
+        <rect class="minsah-blue" x="46" y="2" width="4" height="2" />
+      </pattern>
+    </defs>
+    <rect width="100%" height="4" fill={`url(#${patternId})`} />
+  </svg>
+</div>
+
+<style>
+  .minsah-bar {
+    width: 100%;
+    height: 4px;
+    line-height: 0;
+    background: var(--surface);
+    overflow: hidden;
+    opacity: 0.78;
+  }
+
+  .minsah-svg {
+    display: block;
+    width: 100%;
+    height: 4px;
+  }
+
+  .minsah-red {
+    fill: var(--taiko-red);
+  }
+
+  .minsah-blue {
+    fill: var(--taiko-blue);
+  }
+</style>
