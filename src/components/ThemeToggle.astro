@@ -111,12 +111,6 @@
         Math.max(y, window.innerHeight - y),
       );
 
-      window.dispatchEvent(
-        new CustomEvent('gojo:domain', {
-          detail: { x, y, nextTheme: next },
-        }),
-      );
-
       if (typeof document.startViewTransition === 'function') {
         const transition = document.startViewTransition(() => {
           applyTheme(next);

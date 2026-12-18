@@ -155,10 +155,6 @@ p {
   color: var(--text-muted);
 }
 
-.kanji {
-  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', Georgia, serif;
-}
-
 .byou-rule {
   position: relative;
   border-bottom: 1px solid var(--border);

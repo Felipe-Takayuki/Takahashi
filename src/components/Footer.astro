@@ -1,16 +1,12 @@
 ---
 import { SITE } from '@/data/site';
-import Mitsudomoe from './Mitsudomoe.astro';
 
 const year = new Date().getUTCFullYear();
 ---
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p class="footer-meta mono">
-      <Mitsudomoe size={14} class="footer-emblem" />
-      <span>© {year} {SITE.name} · {SITE.location}</span>
-    </p>
+    <p class="footer-meta mono">© {year} {SITE.name} · {SITE.location}</p>
     <ul class="footer-links mono">
       <li>
         <a href={SITE.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -48,17 +44,9 @@ const year = new Date().getUTCFullYear();
   }
 
   .footer-meta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
     margin: 0;
     font-size: 0.78rem;
     color: var(--text-muted);
-  }
-
-  .footer-emblem {
-    color: var(--accent);
-    flex-shrink: 0;
   }
 
   .footer-links {
