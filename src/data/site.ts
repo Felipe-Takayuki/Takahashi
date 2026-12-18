@@ -21,7 +21,7 @@ export const SITE = {
   language: 'pt-BR',
   headline:
     'Desenvolvedor focado em sistemas enxutos, ferramentas self-hosted, plataformas web/dados e integração entre visão computacional, edge e software de produto.',
-  // Opcional: adicione seu e-mail público aqui se desejar exibi-lo em /sobre e no rodapé.
+  // Opcional: adicione seu e-mail público aqui se desejar exibi-lo na página inicial e no rodapé.
   // email: 'seu-email@exemplo.com',
   email: '',
   links: {
@@ -30,9 +30,8 @@ export const SITE = {
     rss: '/rss.xml',
   },
   nav: [
-    { label: 'Projetos', href: '/projetos' },
+    { label: 'Início', href: '/' },
     { label: 'Blog', href: '/blog' },
-    { label: 'Sobre', href: '/sobre' },
   ] as NavItem[],
   education: [
     {

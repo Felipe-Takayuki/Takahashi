@@ -5,7 +5,7 @@ import ThemeToggle from './ThemeToggle.astro';
 const pathname = Astro.url.pathname;
 
 function isActive(href: string): boolean {
-  if (href === '/') return pathname === '/';
+  if (href === '/') return pathname === '/' || pathname.startsWith('/projetos');
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 ---

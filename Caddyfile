@@ -11,6 +11,11 @@
 	@immutable path /_astro/*
 	header @immutable Cache-Control "public, max-age=31536000, immutable"
 
+	redir /sobre /#sobre 301
+	redir /sobre/ /#sobre 301
+	redir /projetos /#projetos 301
+	redir /projetos/ /#projetos 301
+
 	file_server
 
 	handle_errors {

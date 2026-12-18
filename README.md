@@ -60,7 +60,7 @@ npm run sync:gh
 ## Configuração de Domínio e Contato
 
 - **Domínio (`SITE_URL`)**: definido via variável de ambiente `SITE_URL` (padrão: `https://felipetakahashi.com`), usado no sitemap, canonical URLs e RSS.
-- **Perfil e links**: centralizados em `src/data/site.ts`. Caso deseje exibir um e-mail público em `/sobre` e no rodapé, basta preencher o campo `email` nesse arquivo.
+- **Perfil e links**: centralizados em `src/data/site.ts`. A página inicial (`/`) reúne Sobre, Projetos, Formação e Stack, enquanto o Blog fica separado em `/blog`. Caso deseje exibir um e-mail público na página inicial e no rodapé, basta preencher o campo `email` nesse arquivo.
 
 ## Deploy Self-Hosted
 
