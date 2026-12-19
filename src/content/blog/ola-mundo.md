@@ -1,25 +1,17 @@
 ---
-title: "Olá, mundo: um lugar para projetos e notas técnicas"
-description: "Por que decidi manter um portfólio estático e um blog pessoal direto ao ponto para registrar projetos, decisões de arquitetura e experimentos self-hosted."
+title: "Olá, mundo: projetos e notas técnicas no mesmo lugar"
+description: "Por que coloquei um portfólio estático em Astro e um blog em Markdown no ar para reunir projetos, escolhas de arquitetura e testes self-hosted."
 pubDate: 2026-12-18
 tags: ["meta", "escrita"]
 draft: false
 ---
 
-Este espaço reúne duas coisas que costumavam ficar espalhadas entre repositórios no GitHub, anotações locais e mensagens perdidas: uma curadoria dos projetos em que estou envolvido e um caderno público de notas técnicas.
+Minhas anotações ficavam espalhadas. Tinha código solto no GitHub, rascunho local no computador e ideias perdidas no meio de mensagens antigas, então decidi juntar projetos e notas técnicas neste site.
 
-A escolha por um site 100% estático em Astro, com textos em Markdown e entrega via Caddy em container, segue o mesmo critério que tento aplicar nas ferramentas que construo no dia a dia:
-
-- **Menos peças móveis**: sem banco de dados para servir páginas que mudam poucas vezes por semana.
-- **Leitura confortável**: largura contida, tipografia legível, suporte a tema claro e escuro sem depender de scripts pesados no cliente.
-- **Propriedade do conteúdo**: tudo vive em arquivos de texto simples versionados no Git, com feed RSS nativo para quem prefere acompanhar fora de algoritmos.
+A pilha é estática. Uso Astro para gerar as páginas, Markdown nos artigos e Caddy em container para servir tudo, sem banco de dados para algo que muda poucas vezes por semana. A coluna de leitura é curta e os temas claro e escuro funcionam sem script pesado. Tudo fica em texto simples, versionado no Git.
 
 ## O que pretendo publicar aqui
 
-Nos próximos textos quero documentar decisões práticas que aparecem no trabalho e nos projetos paralelos:
+O foco dos próximos posts é prático. Quero registrar pequenos serviços self-hosted em Go e SQLite em hardware modesto, problemas reais de visão computacional em campo com Raspberry Pi e fluxos offline-first ligados a PostGIS, QGIS e ferramentas de terminal.
 
-1. Como estruturar pequenos serviços self-hosted em Go e SQLite que rodam com folga em hardware modesto.
-2. Armadilhas reais de visão computacional e edge computing rodando em campo com Raspberry Pi.
-3. Fluxos offline-first, integração com sistemas geoespaciais (PostGIS e QGIS) e ferramentas de linha de comando.
-
-Se algum projeto ou texto despertar interesse, os repositórios públicos estão abertos no GitHub e qualquer atualização nova do blog aparece automaticamente no [feed RSS](/rss.xml).
+Os repositórios públicos ficam no GitHub. Quem preferir acompanhar fora de algoritmos pode assinar o [feed RSS](/rss.xml).

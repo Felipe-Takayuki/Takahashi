@@ -1,6 +1,6 @@
 ---
 title: "Diary"
-summary: "Gerenciador local-first de metas diárias em Go com interface desktop nativa (Fyne), persistência em Markdown puro e sincronização automática de temas do Omarchy/Hyprland."
+summary: "App desktop em Go e Fyne para metas diárias salvas em Markdown puro, com leitura automática do tema do Omarchy/Hyprland."
 role: "Autor"
 category: "Mobile & Desktop"
 visibility: "public"
@@ -14,11 +14,8 @@ links:
   github: "https://github.com/Felipe-Takayuki/diary"
 ---
 
-O **Diary** é um aplicativo desktop local-first para controle de metas diárias desenvolvido em **Go** com **Clean Architecture** e integração visual nativa para ambientes **Omarchy / Hyprland**.
+Abrir um navegador ou subir um banco só para riscar três tarefas do dia parecia exagero. Cada data no Diary vira um arquivo `./metas/DD-MM-YYYY.md` com checklists padrão (`- [ ] ` e `- [x] `), pronto para abrir no Obsidian ou em qualquer editor de texto. Zero telemetria. As anotações ficam no disco mesmo se você trocar de ferramenta.
 
-## Como Funciona
+A janela nativa é feita em Fyne com assets embutidos via `go:embed`, e o mesmo binário traz um modo web headless para rodar sem interface gráfica. No Omarchy com Hyprland, o app lê o `colors.toml` ativo e puxa a paleta de Everforest, Catppuccin, Gruvbox, Nord, Rosé Pine ou Tokyo Night junto da fonte JetBrains Mono.
 
-- **Persistência em Markdown padrão**: cada dia gera um arquivo legível (`./metas/DD-MM-YYYY.md`) usando checklists padrão (`- [ ] ` e `- [x] `), compatível com qualquer editor de texto ou Obsidian, sem banco externo ou telemetria.
-- **Interface desktop e modo web embutido**: GUI nativa em **Fyne** com assets embutidos via `go:embed` e opção de modo web headless no mesmo binário.
-- **Sincronização com Omarchy**: leitura automática do arquivo `colors.toml` ativo no sistema (suportando paletas como Everforest, Catppuccin, Gruvbox, Nord, Rosé Pine e Tokyo Night), tipografia JetBrains Mono e atalhos rápidos de teclado (`/` para adicionar tarefa, `←`/`→` para trocar data, `T` para hoje).
-- **Concorrência segura**: acesso a arquivos protegido por `sync.RWMutex` e validação contra *path traversal*.
+No uso diário quase não encosto no mouse: `/` adiciona tarefa, `←` e `→` trocam o dia e `T` volta para hoje. O projeto segue Clean Architecture, trava o acesso concorrente aos arquivos com `sync.RWMutex` e valida os caminhos contra *path traversal* antes de abrir qualquer documento.

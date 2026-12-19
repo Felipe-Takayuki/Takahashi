@@ -1,20 +1,20 @@
 ---
 title: "Ferramentas simples, self-hosted e binários únicos"
-description: "Notas sobre por que Go + SQLite em modo WAL resolvem a maioria dos serviços pessoais e ferramentas internas sem infra complexa."
+description: "Por que Go com SQLite em modo WAL dá conta da maioria dos serviços pessoais e ferramentas internas sem infra complicada."
 pubDate: 2026-12-18
 tags: ["self-hosted", "arquitetura", "go", "sqlite"]
 draft: false
 ---
 
-Grande parte dos projetos pessoais e ferramentas internas morre não por falta de utilidade, mas por atrito operacional. Quando um organizador de tarefas ou um pequeno coletor de eventos exige um cluster de banco, fila separada e meia dúzia de serviços para subir, a vontade de manter o sistema em pé desaparece na primeira atualização de sistema operacional.
+Muita ferramenta pessoal morre por atrito operacional. Quando um organizador de tarefas ou um coletor de eventos pede cluster de banco, fila separada e meia dúzia de containers para subir, a vontade de manter aquilo em pé evapora na primeira atualização do sistema.
 
-Nos últimos projetos que escrevi — como o [Orga](/projetos/orga), o [Taiko Info](/projetos/taiko-info) e o [Diary](/projetos/diary) — acabei convergindo para um padrão bem previsível: **um único binário compilado em Go** aliado a **SQLite local em modo WAL**.
+Nos meus projetos mais recentes acabei caindo sempre no mesmo desenho. O [Orga](/projetos/orga), o [Taiko Info](/projetos/taiko-info) e o [Diary](/projetos/diary) rodam como um único binário compilado em Go conversando com um SQLite local em modo WAL.
 
-> A melhor arquitetura para um serviço pequeno é aquela que você consegue restaurar em cinco minutos copiando um binário e um único arquivo de banco de dados.
+> Para um serviço pequeno, a arquitetura boa é a que você restaura em cinco minutos copiando um binário e um arquivo de banco.
 
 ## Onde o SQLite em modo WAL brilha
 
-Para aplicações com dezenas ou centenas de requisições por minuto (e principalmente workloads com muita leitura e escrita concorrente moderada), habilitar `WAL` e configurar um `busy_timeout` explícito elimina quase toda a dor de cabeça de concorrência sem precisar gerenciar um servidor PostgreSQL separado:
+Para apps com dezenas ou centenas de requisições por minuto, especialmente quando há muita leitura e escrita concorrente moderada, `WAL` junto com um `busy_timeout` explícito resolve o problema de concorrência. Você sobe tudo sem manter um servidor PostgreSQL separado só para guardar tabela pequena.
 
 ```go
 package storage
@@ -48,11 +48,11 @@ func OpenSQLite(path string) (*sql.DB, error) {
 }
 ```
 
-## Quando faz sentido trocar de abordagem
+## Quando vale trocar de abordagem
 
-Simplicidade não significa teimosia. Quando o domínio exige **consultas espaciais complexas** ou múltiplos serviços escrevendo pesado ao mesmo tempo — como no [Monitoramento de Pragas com QGIS](/projetos/bicudos-qgis) — o **PostgreSQL com PostGIS** continua sendo a escolha certa pela indexação GiST e pela integração direta com clientes SIG.
+Tem projeto que pede mais. No [Monitoramento de Pragas com QGIS](/projetos/bicudos-qgis), onde preciso de consultas espaciais pesadas e escrita simultânea de vários serviços, uso PostgreSQL com PostGIS por causa da indexação GiST e da integração direta com clientes SIG.
 
-O ponto é escolher complexidade **por necessidade do problema**, nunca por padrão de projeto:
+O critério é o tamanho do problema real:
 
 | Cenário | Escolha usual | Motivo |
 |---|---|---|
@@ -60,4 +60,4 @@ O ponto é escolher complexidade **por necessidade do problema**, nunca por padr
 | Ferramenta self-hosted | Go + SQLite (WAL) | Binário único, backup trivial em um arquivo |
 | Dados geoespaciais / multiusuário | Node/Go + PostGIS | Índices espaciais e conector nativo com QGIS |
 
-Manter a pilha pequena libera tempo para o que importa: resolver o problema real e conseguir manter o software funcionando anos depois.
+No meu setup atual, quando uma ferramenta começa a dar mais trabalho de infra do que o problema que ela resolve, eu simplifico para um binário em Go e um arquivo `.db` com backup direto.

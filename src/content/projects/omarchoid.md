@@ -1,6 +1,6 @@
 ---
 title: "Omarchoid"
-summary: "Launcher Android minimalista de lista vertical focado em uso com uma mão, com temas TOML compatíveis com Omarchy e busca rápida estilo terminal."
+summary: "Launcher Android minimalista em lista vertical para usar com uma mão, com 29 temas compatíveis com Omarchy, importação TOML e busca rápida estilo terminal."
 role: "Autor & Mantenedor"
 category: "Mobile & Desktop"
 visibility: "public"
@@ -15,11 +15,8 @@ links:
   release: "https://github.com/Felipe-Takayuki/omarchoid/releases"
 ---
 
-O **Omarchoid** traz a ergonomia de um launcher minimalista de lista vertical para uso com uma mão combinada à identidade visual e ao fluxo rápido estilo terminal do **Omarchy**.
+Alcance de polegar importa mais do que uma grade cheia de ícones coloridos. Construí o Omarchoid em Kotlin e Jetpack Compose para transformar a tela inicial do Android em uma lista vertical simples, com a cara e o ritmo de terminal do Omarchy.
 
-## Principais Recursos
+Na lateral direita fica a barra alfabética (`★`, `A-Z`, `#`) com feedback tátil para pular direto para qualquer app sem trocar de mão. O visual vem com 29 temas embutidos e importa paletas `colors.toml` do próprio Omarchy, sempre usando JetBrains Mono. Dá para escolher entre ícones *Omarchy Tinted*, originais ou o modo *Terminal Text-Only*, além de ajustar o estilo dos cantos.
 
-- **Uso com uma mão**: lista vertical de favoritos e barra alfabética lateral (`★`, `A–Z`, `#`) com feedback tátil para alcançar qualquer aplicativo com o polegar.
-- **29 temas pré-empacotados + importação TOML**: suporte nativo a paletas `colors.toml` do Omarchy, tipografia **JetBrains Mono** embutida e estilos configuráveis de cantos e ícones (*Omarchy Tinted*, originais ou *Terminal Text-Only*).
-- **Busca e comandos rápidos (`:`)**: overlay instantâneo com busca fuzzy tolerante a acentos, calculadora aritmética inline e comandos diretos para trocar tema, wallpaper ou modo de ícones.
-- **Notificações inline e papel de parede**: integração com `NotificationListenerService` exibindo prévias e contagem nos próprios itens da Home, além de sincronização de wallpaper com a tela do sistema e de bloqueio.
+Quando digito `:`, abre um overlay instantâneo. Ele faz busca fuzzy tolerante a acentos, resolve conta aritmética na hora e aceita comandos para trocar tema, wallpaper ou modo de ícone. Para evitar ficar abrindo a gaveta de notificações o tempo todo, o `NotificationListenerService` mostra prévias e contagens direto nos itens da Home, enquanto a sincronização de wallpaper mantém a tela inicial e a tela de bloqueio alinhadas.

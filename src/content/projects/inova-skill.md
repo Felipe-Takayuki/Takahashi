@@ -1,6 +1,6 @@
 ---
 title: "Inova Skill"
-summary: "Plataforma corporativa de RH para acompanhamento de PDIs, indicadores de desempenho e análise de competências assistida por IA."
+summary: "Plataforma de RH feita em equipe para acompanhar PDIs, indicadores de desempenho e análise de competências com apoio de IA."
 role: "Colaborador"
 category: "Web & Dados"
 visibility: "public"
@@ -14,10 +14,8 @@ links:
   github: "https://github.com/AlanUesugui/pdi_inova"
 ---
 
-Projeto colaborativo voltado para monitoramento de Indicadores de Desempenho, gestão de **PDIs (Planos de Desenvolvimento Individual)** e análise de competências.
+Planilhas soltas quase sempre matam o acompanhamento de um PDI depois do primeiro trimestre. Entrei no Inova Skill como colaborador para ajudar a tirar esse fluxo do papel em uma aplicação de RH que reúne indicadores de desempenho, planos de desenvolvimento individual e análise de competências com apoio de IA.
 
-## Destaques da Aplicação
+Na tela principal, o painel cruza um gráfico de radar vetorial em SVG com a curva de engajamento e uma tabela de progresso por pessoa. Fácil achar onde alguém travou. Já a gestão de PDIs funciona em cartões interativos onde gestores e colaboradores registram feedbacks e validam marcos de evolução sem precisar trocar e-mails longos.
 
-- **Painel de Indicadores e Matriz de Competências**: visualização em gráfico de radar vetorial (SVG), curva de engajamento e tabela de progresso individual por colaborador.
-- **Gestão de PDIs**: interface em cartões interativos com fluxos para registro de feedback e validação de marcos de desenvolvimento.
-- **Arquitetura Full-Stack TypeScript**: frontend em **React + Vite + Tailwind CSS + Framer Motion** integrado a backend **Node.js + Express** com persistência relacional.
+A stack inteira roda em TypeScript. O frontend combina React, Vite, Tailwind CSS e Framer Motion, falando com uma API em Node.js e Express apoiada por banco relacional (SQLite ou PostgreSQL).

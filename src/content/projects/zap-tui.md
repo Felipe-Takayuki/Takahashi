@@ -1,6 +1,6 @@
 ---
 title: "Zap TUI"
-summary: "Cliente de WhatsApp para terminal (TUI) escrito em Go combinando whatsmeow, Bubble Tea, Lipgloss e SQLite CGO-free."
+summary: "Cliente de WhatsApp para terminal escrito em Go, juntando whatsmeow, Bubble Tea, Lipgloss e SQLite sem CGO."
 role: "Autor"
 category: "Sistemas & CLI"
 visibility: "public"
@@ -14,10 +14,8 @@ links:
   github: "https://github.com/Felipe-Takayuki/zap_tui"
 ---
 
-O **Zap TUI** é uma aplicação de terminal para uso do WhatsApp diretamente no shell, construída em **Go** com foco em concorrência segura entre eventos de rede e renderização da interface.
+Misturar eventos de rede do WhatsApp com um loop de renderização no terminal é pedir para ganhar uma *race condition* na tela. No Zap TUI, os handlers do `whatsmeow` rodam em goroutines isoladas e só conversam com a interface por meio de `tea.Program.Send(Msg)`. Estado único. O loop do Bubble Tea processa uma mensagem por vez, sem precisar espalhar mutexes pela camada visual.
 
-## Decisões de Arquitetura
+O shell usa `bubbletea`, `bubbles` e `lipgloss`. Até o pareamento da conta acontece sem sair do terminal, com o `qrterminal` desenhando o QR Code em blocos ANSI logo na primeira execução.
 
-- **Separação estrita de concorrência**: os handlers de rede do `whatsmeow` executam em goroutines próprias e comunicam-se com o loop serial da TUI exclusivamente por meio de `tea.Program.Send(Msg)`, evitando *race conditions* no estado da tela.
-- **UI com Charm Stack**: construído com `bubbletea`, `bubbles` e `lipgloss`, além de renderização de QR Code diretamente no terminal via `qrterminal` com blocos ANSI.
-- **SQLite sem CGO**: persistência de sessão e histórico local utilizando `modernc.org/sqlite` em modo WAL, simplificando a compilação e distribuição do binário.
+Para sessão e histórico local, entra `modernc.org/sqlite` em modo WAL, dispensando o driver tradicional em C. Compilar sem CGO reduz bastante a dor de cabeça na hora de gerar e distribuir o binário em outras máquinas.

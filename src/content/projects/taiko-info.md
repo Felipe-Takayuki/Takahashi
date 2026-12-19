@@ -1,6 +1,6 @@
 ---
 title: "Taiko Info"
-summary: "Sistema autônomo em Go, SQLite e Google Gemini que monitora um grupo de WhatsApp, extrai ensaios e compromissos via LLM e publica um mural web responsivo."
+summary: "Bot em Go, SQLite e Google Gemini que lê o grupo de WhatsApp do taiko, extrai datas de ensaios e publica tudo em um mural web leve."
 role: "Autor"
 category: "Sistemas & CLI"
 visibility: "public"
@@ -14,10 +14,8 @@ links:
   github: "https://github.com/Felipe-Takayuki/taiko_info"
 ---
 
-Sistema autônomo desenvolvido em **100% Go** e **SQLite** para rodar em servidores de baixo consumo de recursos (como Raspberry Pi ou VPS com 512 MB de RAM), mantendo um mural atualizado com os compromissos de um grupo de taiko (**Ryuka — Sousaku Eisa Taiko**).
+Uma VPS com 512 MB de RAM ou um Raspberry Pi parado na estante já dão conta do recado. Escrevi o Taiko Info em 100% Go e SQLite para caber nesse orçamento de memória enquanto mantém no ar o mural de ensaios do grupo Ryuka (Sousaku Eisa Taiko).
 
-## Pipeline em Três Módulos
+O listener roda como daemon usando `whatsmeow`. A primeira autenticação acontece via QR Code no próprio terminal, com reconexão automática quando a sessão cai e filtro rígido por `GroupJID` para ignorar conversas de fora. Tudo que entra no grupo vai direto para o SQLite em modo WAL.
 
-1. **Listener Daemon (`whatsmeow`)**: conecta-se ao WhatsApp com autenticação via QR Code no terminal, reconexão automática e filtragem por `GroupJID`, gravando as mensagens no SQLite em modo WAL.
-2. **Extrator Semanal (`Google Gemini`)**: lê mensagens ainda não processadas, envia para a API REST do Gemini com schema JSON estrito para extrair título, descrição e data de ensaios/eventos e persiste o resultado em transação atômica.
-3. **Mural Web (`net/http` + `html/template`)**: servidor nativo com templates embutidos via `embed`, UI responsiva em dark mode, endpoint JSON e rota de healthcheck.
+Uma vez por semana o extrator coleta as mensagens pendentes e envia para a API REST do Google Gemini com um schema JSON estrito, devolvendo título, descrição e data de cada ensaio ou apresentação dentro de uma transação atômica. Sem parsing frágil de texto. Na ponta final, um servidor `net/http` com `html/template` embutido via `embed` entrega o mural responsivo em dark mode, além de um endpoint JSON e uma rota de healthcheck.

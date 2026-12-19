@@ -1,6 +1,6 @@
 ---
 title: "Orga"
-summary: "Organizador pessoal de tarefas e metas 100% self-hosted com dashboard web, bot no Telegram, lembretes automáticos e agente de IA em Go + SQLite."
+summary: "Organizador pessoal de tarefas e metas em Go e SQLite, feito para rodar em casa ou numa VPS barata com painel web, bot no Telegram e IA sob demanda."
 role: "Autor & Mantenedor"
 category: "Sistemas & CLI"
 visibility: "public"
@@ -14,11 +14,10 @@ links:
   github: "https://github.com/Felipe-Takayuki/Orga"
 ---
 
-O **Orga** nasceu para substituir organizadores presos a assinaturas e nuvens proprietárias por um único binário leve em **Go** com **SQLite** embutido.
+Cansei de depender de aplicativos de tarefas presos a assinaturas e nuvens de terceiros. Por isso escrevi o Orga como um único binário em Go com SQLite embutido.
 
-## Arquitetura e Destaques
+A compilação é zero-CGO e o banco roda em modo WAL. Sobe fácil em uma VPS pequena ou na própria máquina via Docker, sem pedir privilégios elevados.
 
-- **Binário único zero-CGO**: persistência em SQLite com modo WAL, pronto para rodar em qualquer VPS pequena ou máquina pessoal via Docker sem privilégios elevados.
-- **Conversa Web e Telegram**: suporte a linguagem natural em português tanto pela aba `/conversa` (com streaming SSE) quanto pelo bot no Telegram.
-- **Economia de tokens**: comandos diretos (`/hoje`, `/metas`, `/nova`, `/concluir`) e lembretes agendados operam deterministicamente sem chamar modelos de IA; apenas entradas em texto livre passam pelo roteador OpenRouter com fallback automático.
-- **Interface enxuta**: visões dedicadas para tarefas de hoje, atrasadas, metas e histórico com ações instantâneas via HTMX e alternância entre tema claro e escuro.
+Dá para falar com ele em português pela rota `/conversa`, com streaming SSE, ou direto pelo bot no Telegram. Nem tudo precisa de LLM. Comandos diretos como `/hoje`, `/metas`, `/nova` e `/concluir` rodam de forma determinística, assim como os lembretes agendados. Só o texto livre cai no roteador do OpenRouter, que tem fallback automático se algum modelo falhar.
+
+No navegador, a interface evita firulas. Separei visões para tarefas de hoje, atrasadas, metas e histórico, com ações rápidas via HTMX e alternância entre tema claro e escuro.

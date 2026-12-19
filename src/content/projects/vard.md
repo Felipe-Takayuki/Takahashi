@@ -1,6 +1,6 @@
 ---
 title: "V.A.R.D. (Plataforma Agro & IA)"
-summary: "Atuação institucional no desenvolvimento de plataforma para o setor agro integrando aplicações web, mobile, APIs, visão computacional e dispositivos de borda."
+summary: "Trabalho diário em uma plataforma privada para o agro que junta painel web, app de campo, APIs, visão computacional e código rodando em Raspberry Pi."
 role: "Desenvolvedor Full-Stack & Edge"
 category: "AgTech & IA"
 visibility: "private"
@@ -12,17 +12,8 @@ stack: ["Angular", "NestJS", "Python", "YOLO", "Flutter", "Raspberry Pi"]
 repos: []
 ---
 
-Atuação no desenvolvimento e manutenção de uma plataforma privada voltada ao setor agropecuário, combinando software de gestão web e mobile com processamento inteligente em campo.
+Nesse projeto privado para o agro, meu trabalho cruza camadas bem diferentes. Uma semana pode começar em um formulário no navegador e terminar depurando captura de imagens em um Raspberry Pi.
 
-## Escopo Técnico
+Na ponta de gestão, construo telas administrativas e fluxos operacionais em Angular ligados a APIs em NestJS. Para quem opera na lavoura, as funcionalidades saem em Flutter. A parte de visão computacional roda em Python com modelos YOLO, detectando e analisando imagens de forma automática.
 
-- **Aplicação Web & Painéis**: desenvolvimento de interfaces administrativas e fluxos operacionais em **Angular**, conectados a serviços estruturados em **NestJS**.
-- **Aplicativo Mobile**: construção de funcionalidades de campo em **Flutter** para operação prática em rotinas agrícolas.
-- **Visão Computacional**: integração de pipelines em **Python** utilizando modelos **YOLO** para detecção e análise automatizada de imagens.
-- **Edge & IoT**: implantação e integração de software embarcado em **Raspberry Pi** para captura e processamento local próximo à operação.
-
-## Responsabilidades
-
-- Desenvolvimento de ponta a ponta entre frontend web, backend REST, aplicativo móvel e scripts de processamento em borda.
-- Manutenção da confiabilidade da comunicação entre dispositivos de campo e APIs centrais.
-- Evolução contínua de arquitetura para equilibrar latência em borda, estabilidade em campo e facilidade de operação.
+O trabalho mais chato costuma morar no meio do caminho. A comunicação entre o hardware de borda e as APIs centrais precisa continuar confiável mesmo fora de condições ideais, então ajusto a arquitetura o tempo todo para segurar a latência local e manter a operação simples. Acabo mexendo no frontend web, no backend REST, no app móvel e nos scripts que rodam no Raspberry Pi.

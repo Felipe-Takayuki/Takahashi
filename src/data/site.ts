@@ -13,16 +13,16 @@ export interface EducationItem {
 export const SITE = {
   name: 'Felipe Takahashi',
   handle: '@Felipe-Takayuki',
-  title: 'Felipe Takahashi — Engenharia de Software, Sistemas e IA',
+  title: 'Felipe Takahashi: Engenharia de Software, Sistemas e IA',
   description:
-    'Portfólio técnico e blog pessoal de Felipe Takahashi. Projetos em Go, TypeScript, Python, Flutter e sistemas self-hosted.',
+    'Portfólio e blog técnico de Felipe Takahashi. Projetos em Go, TypeScript, Python, Flutter e ferramentas self-hosted.',
   author: 'Felipe Takahashi',
   location: 'Marília, SP',
   language: 'pt-BR',
   headline:
-    'Desenvolvedor focado em sistemas enxutos, ferramentas self-hosted, plataformas web/dados e integração entre visão computacional, edge e software de produto.',
+    'Desenvolvedor de sistemas enxutos, ferramentas self-hosted, plataformas web e de dados, além de visão computacional no edge.',
   subheadline:
-    'Construo software enxuto — de binários únicos em Go a visão computacional rodando no campo.',
+    'Construo software enxuto, de binários únicos em Go a visão computacional rodando no campo.',
   statusTag: 'GO · TS · PYTHON · EDGE',
   originTag: 'MARÍLIA, SP // BR',
   roleBadge: 'sistemas & edge',
