@@ -1,39 +1,62 @@
-<div class="infinity-avatar" data-infinity-avatar>
-  <span class="infinity-ring" aria-hidden="true"></span>
-  <span class="infinity-pulse" aria-hidden="true"></span>
-  <div class="infinity-frame">
-    <img
-      src="/images/felipe-takahashi.png"
-      alt="Foto de Felipe Takahashi"
-      class="infinity-photo"
-      width="136"
-      height="136"
-      loading="eager"
-      decoding="async"
-    />
+---
+import { SITE } from '@/data/site';
+---
+
+<div class="infinity-capsule" data-infinity-avatar>
+  <div class="infinity-stage">
+    <span class="infinity-ring" aria-hidden="true"></span>
+    <span class="infinity-pulse" aria-hidden="true"></span>
+    <div class="infinity-frame">
+      <img
+        src="/images/felipe-takahashi.png"
+        alt="Foto de Felipe Takahashi"
+        class="infinity-photo"
+        width="148"
+        height="148"
+        loading="eager"
+        decoding="async"
+      />
+    </div>
+  </div>
+  <div class="infinity-plaque mono">
+    <span class="plaque-status">
+      <span class="plaque-dot" aria-hidden="true"></span>
+      <span class="plaque-text">{SITE.statusTag}</span>
+    </span>
+    <span class="plaque-origin">{SITE.originTag}</span>
   </div>
 </div>
 
 <style>
-  .infinity-avatar {
-    --ix: 0px;
-    --iy: 0px;
-    --angle: 135deg;
-    --active: 0;
-    position: relative;
-    width: 136px;
-    height: 136px;
+  .infinity-capsule {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.35rem;
+    border-radius: var(--radius-outer);
+    background: var(--shell-bg);
+    border: 1px solid var(--shell-border);
+    box-shadow: var(--shadow-ambient);
     flex-shrink: 0;
     margin-top: 0.25rem;
-    border-radius: 8px;
-    cursor: pointer;
     user-select: none;
+    max-width: 100%;
+  }
+
+  .infinity-stage {
+    position: relative;
+    width: 148px;
+    height: 148px;
+    border-radius: var(--radius-inner);
+    overflow: visible;
+    cursor: pointer;
   }
 
   .infinity-ring {
+    --angle: 135deg;
     position: absolute;
-    inset: -5px;
-    border-radius: 12px;
+    inset: -4px;
+    border-radius: calc(var(--radius-inner) + 3px);
     padding: 1.5px;
     background: conic-gradient(
       from var(--angle),
@@ -43,26 +66,26 @@
       transparent 275deg,
       var(--taiko-blue) 360deg
     );
-    opacity: calc(0.2 + var(--active) * 0.45);
+    opacity: 0.2;
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
       linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.25s var(--ease-out);
   }
 
   .infinity-pulse {
     position: absolute;
-    inset: -4px;
-    border-radius: 11px;
+    inset: -3px;
+    border-radius: calc(var(--radius-inner) + 2px);
     border: 1px solid var(--taiko-blue);
     opacity: 0;
     pointer-events: none;
   }
 
-  .infinity-avatar.is-pulsing .infinity-pulse {
+  .infinity-capsule.is-pulsing .infinity-pulse {
     animation: infinity-barrier-pulse 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
@@ -70,11 +93,11 @@
     position: relative;
     width: 100%;
     height: 100%;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--surface);
+    border-radius: var(--radius-inner);
+    border: 1px solid var(--core-border);
+    background: var(--core-bg);
+    box-shadow: var(--core-highlight);
     overflow: hidden;
-    transform: translate3d(var(--ix), var(--iy), 0);
     will-change: transform;
   }
 
@@ -86,6 +109,58 @@
     object-position: center;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
+  }
+
+  .infinity-plaque {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    width: 148px;
+    min-width: 0;
+    padding: 0.45rem 0.55rem;
+    background: var(--core-bg);
+    border: 1px solid var(--core-border);
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 var(--radius-inner) var(--radius-inner);
+    box-shadow: var(--core-highlight);
+  }
+
+  .plaque-status {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+    font-size: 0.53rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+    color: var(--text);
+  }
+
+  .plaque-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .plaque-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--taiko-red);
+    animation: plaque-live-pulse 2.4s var(--ease-out) infinite;
+  }
+
+  .plaque-origin {
+    font-size: 0.53rem;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+    color: var(--text-muted);
+    padding-left: calc(6px + 0.35rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   @keyframes infinity-barrier-pulse {
@@ -104,11 +179,51 @@
     }
   }
 
+  @keyframes plaque-live-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.55;
+      transform: scale(0.88);
+    }
+  }
+
   @media (max-width: 560px) {
-    .infinity-avatar {
-      width: 96px;
-      height: 96px;
+    .infinity-capsule {
       margin-top: 0;
+    }
+
+    .infinity-stage {
+      width: 104px;
+      height: 104px;
+    }
+
+    .infinity-plaque {
+      width: 104px;
+      padding: 0.35rem 0.4rem;
+    }
+
+    .plaque-status {
+      font-size: 0.5rem;
+      align-items: flex-start;
+    }
+
+    .plaque-dot {
+      margin-top: 0.14rem;
+    }
+
+    .plaque-text,
+    .plaque-origin {
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .plaque-origin {
+      font-size: 0.5rem;
+      padding-left: 0;
     }
   }
 
@@ -116,7 +231,11 @@
     .infinity-frame {
       transform: none !important;
     }
-    .infinity-avatar.is-pulsing .infinity-pulse {
+    .infinity-ring {
+      transition: none;
+    }
+    .infinity-capsule.is-pulsing .infinity-pulse,
+    .plaque-dot {
       animation: none;
     }
   }
@@ -126,11 +245,21 @@
   (() => {
     const avatar = document.querySelector('[data-infinity-avatar]');
     if (!(avatar instanceof HTMLElement)) return;
+    const stage = avatar.querySelector('.infinity-stage');
+    const frame = avatar.querySelector('.infinity-frame');
+    const ring = avatar.querySelector('.infinity-ring');
+    if (
+      !(stage instanceof HTMLElement) ||
+      !(frame instanceof HTMLElement) ||
+      !(ring instanceof HTMLElement)
+    ) {
+      return;
+    }
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = window.matchMedia('(pointer: fine)');
 
-    avatar.addEventListener('click', () => {
+    stage.addEventListener('click', () => {
       if (reducedMotion.matches) return;
       avatar.classList.remove('is-pulsing');
       void avatar.offsetWidth;
@@ -159,10 +288,9 @@
       while (diff < -180) diff += 360;
       currentAngle += diff * 0.18;
 
-      avatar.style.setProperty('--ix', `${currentX.toFixed(2)}px`);
-      avatar.style.setProperty('--iy', `${currentY.toFixed(2)}px`);
-      avatar.style.setProperty('--angle', `${currentAngle.toFixed(1)}deg`);
-      avatar.style.setProperty('--active', currentActive.toFixed(3));
+      frame.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
+      ring.style.setProperty('--angle', `${currentAngle.toFixed(1)}deg`);
+      ring.style.opacity = (0.2 + currentActive * 0.45).toFixed(3);
 
       const settled =
         targetActive === 0 &&
@@ -171,9 +299,8 @@
         currentActive < 0.01;
 
       if (settled) {
-        avatar.style.setProperty('--ix', '0px');
-        avatar.style.setProperty('--iy', '0px');
-        avatar.style.setProperty('--active', '0');
+        frame.style.transform = 'translate3d(0px, 0px, 0)';
+        ring.style.opacity = '0.2';
         rafId = null;
         return;
       }
@@ -187,9 +314,9 @@
       }
     }
 
-    avatar.addEventListener('pointermove', (event) => {
+    stage.addEventListener('pointermove', (event) => {
       if (reducedMotion.matches) return;
-      const rect = avatar.getBoundingClientRect();
+      const rect = stage.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
       const dx = event.clientX - cx;
@@ -205,7 +332,7 @@
       ensureRunning();
     });
 
-    avatar.addEventListener('pointerleave', () => {
+    stage.addEventListener('pointerleave', () => {
       targetX = 0;
       targetY = 0;
       targetActive = 0;

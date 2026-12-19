@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import MinsahGlyph from '@/components/MinsahGlyph.astro';
 import { SITE } from '@/data/site';
 import { getSortedProjects, STATUS_LABEL } from '@/utils/projects';
 
@@ -21,13 +22,13 @@ const isPrivate = visibility === 'private';
 const { Content } = await render(entry);
 ---
 
-<BaseLayout title={`${title} · Projetos · ${SITE.name}`} description={summary}>
+<BaseLayout title={`${title} · Projetos · ${SITE.name}`} description={summary} narrow={true}>
   <article>
     <p class="back-link mono">
       <a href="/#projetos">← Projetos</a>
     </p>
 
-    <header class="project-header">
+    <header class="project-header byou-rule">
       <div class="project-badges">
         <span class="badge">{category}</span>
         <span class="badge">{year}</span>
@@ -43,32 +44,34 @@ const { Content } = await render(entry);
       <h1>{title}</h1>
       <p class="project-summary">{summary}</p>
 
-      <dl class="project-meta mono">
-        <div>
-          <dt>Papel</dt>
-          <dd>{role}</dd>
-        </div>
-        <div>
-          <dt>Status</dt>
-          <dd>{STATUS_LABEL[status]}</dd>
-        </div>
-        {
-          !isPrivate && totalStars > 0 && (
-            <div>
-              <dt>GitHub</dt>
-              <dd>★ {totalStars}</dd>
-            </div>
-          )
-        }
-        {
-          !isPrivate && lastPushedAt && (
-            <div>
-              <dt>Último push</dt>
-              <dd>{lastPushedAt.slice(0, 10)}</dd>
-            </div>
-          )
-        }
-      </dl>
+      <div class="bezel-shell project-meta-shell">
+        <dl class="bezel-core project-meta mono">
+          <div>
+            <dt>Papel</dt>
+            <dd>{role}</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>{STATUS_LABEL[status]}</dd>
+          </div>
+          {
+            !isPrivate && totalStars > 0 && (
+              <div>
+                <dt>GitHub</dt>
+                <dd>★ {totalStars}</dd>
+              </div>
+            )
+          }
+          {
+            !isPrivate && lastPushedAt && (
+              <div>
+                <dt>Último push</dt>
+                <dd>{lastPushedAt.slice(0, 10)}</dd>
+              </div>
+            )
+          }
+        </dl>
+      </div>
 
       <ul class="tag-list" aria-label="Stack utilizada">
         {stack.map((tech) => <li class="tag-pill">{tech}</li>)}
@@ -109,6 +112,9 @@ const { Content } = await render(entry);
 
     <div class="prose">
       <Content />
+      <div class="article-colophon">
+        <MinsahGlyph />
+      </div>
     </div>
   </article>
 </BaseLayout>
@@ -131,7 +137,6 @@ const { Content } = await render(entry);
   .project-header {
     padding-bottom: 1.5rem;
     margin-bottom: 2rem;
-    border-bottom: 1px solid var(--border);
   }
 
   .project-badges {
@@ -147,15 +152,16 @@ const { Content } = await render(entry);
     margin-bottom: 1.25rem;
   }
 
+  .project-meta-shell {
+    margin: 0 0 1.15rem;
+  }
+
   .project-meta {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 0.75rem 1.25rem;
     padding: 0.85rem 1rem;
-    margin: 0 0 1.15rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
+    margin: 0;
     font-size: 0.78rem;
   }
 
@@ -193,5 +199,12 @@ const { Content } = await render(entry);
 
   .project-links a:hover {
     text-decoration: underline;
+  }
+
+  .article-colophon {
+    display: flex;
+    justify-content: center;
+    padding-top: 1.5rem;
+    margin-top: 2.25rem;
   }
 </style>

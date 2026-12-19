@@ -16,7 +16,10 @@ const dateStr = formatDateISO(post.data.pubDate);
   </time>
   <div class="post-main">
     <a href={`/blog/${post.id}`} class="post-title">{post.data.title}</a>
-    <span class="post-meta mono">{readingTime} min</span>
+    <span class="post-side">
+      <span class="post-meta mono">{readingTime} min</span>
+      <span class="post-arrow mono" aria-hidden="true">→</span>
+    </span>
   </div>
 </article>
 
@@ -26,7 +29,7 @@ const dateStr = formatDateISO(post.data.pubDate);
     grid-template-columns: 6.75rem 1fr;
     align-items: baseline;
     gap: 0.35rem 1rem;
-    padding-block: 0.78rem;
+    padding-block: 0.82rem;
     border-bottom: 1px solid var(--border);
   }
 
@@ -45,20 +48,55 @@ const dateStr = formatDateISO(post.data.pubDate);
   }
 
   .post-title {
-    font-size: 0.98rem;
-    font-weight: 500;
+    font-family: var(--font-display);
+    font-size: 0.99rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
     text-decoration: none;
     line-height: 1.45;
+    display: inline-block;
+    transition:
+      color 160ms var(--ease-out),
+      transform 160ms var(--ease-out);
   }
 
-  .post-title:hover {
-    color: var(--accent);
+  .post-side {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 
   .post-meta {
     font-size: 0.76rem;
     color: var(--text-muted);
     white-space: nowrap;
+  }
+
+  .post-arrow {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    display: inline-block;
+    transition:
+      color 160ms var(--ease-out),
+      transform 160ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .post-row:hover .post-title {
+      color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    .post-row:hover .post-arrow {
+      color: var(--accent);
+      transform: translateX(3px);
+    }
+  }
+
+  .post-title:focus-visible {
+    color: var(--accent);
   }
 
   @media (max-width: 540px) {

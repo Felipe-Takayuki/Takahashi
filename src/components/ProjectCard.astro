@@ -1,0 +1,395 @@
+---
+import type { EnrichedProject } from '@/utils/projects';
+
+interface Props {
+  project: EnrichedProject;
+  index: number;
+  isLead?: boolean;
+}
+
+const { project, index, isLead = false } = Astro.props;
+const { entry, primaryLanguage, totalStars, githubUrl } = project;
+const { title, summary, category, visibility, year, stack, featured } = entry.data;
+const isPrivate = visibility === 'private';
+const displayIndex = String(index).padStart(2, '0');
+const visibleStack = stack.slice(0, 4);
+const remainingStackCount = Math.max(0, stack.length - 4);
+---
+
+<article
+  class:list={[
+    'project-shell',
+    { 'project-shell--featured': featured, 'project-shell--lead': isLead },
+  ]}
+  data-category={category}
+  data-project-card
+  style={`--stagger: ${Math.min(index - 1, 6)}`}
+>
+  <span class="project-rim" aria-hidden="true"></span>
+  <div class="project-core">
+    <div class="card-top">
+      <span class:list={['card-index', 'mono', { 'card-index--featured': featured }]}>
+        {displayIndex}
+      </span>
+
+      <div class="card-badges">
+        {
+          isPrivate ? (
+            <span class="badge badge--accent">Privado</span>
+          ) : (
+            primaryLanguage && <span class="badge">{primaryLanguage}</span>
+          )
+        }
+        {featured && !isLead && <span class="card-featured-tag mono">Destaque</span>}
+        <span class="card-year mono">{year}</span>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <h3 class="card-title">
+        <a class="card-primary-link" href={`/projetos/${entry.id}`}>{title}</a>
+      </h3>
+      <p class="card-summary">{summary}</p>
+    </div>
+
+    <div class="card-bottom">
+      <ul class="card-stack mono" aria-label="Tecnologias">
+        {visibleStack.map((item) => <li>{item}</li>)}
+        {remainingStackCount > 0 && <li class="card-stack-more">+{remainingStackCount}</li>}
+      </ul>
+
+      <div class="card-actions mono">
+        {
+          !isPrivate && totalStars > 0 && (
+            <span class="card-stars" title="Estrelas no GitHub">
+              ★ {totalStars}
+            </span>
+          )
+        }
+        {
+          githubUrl && (
+            <a
+              class="card-external"
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </a>
+          )
+        }
+        <span class="card-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  </div>
+</article>
+
+<style>
+  .project-shell {
+    position: relative;
+    background: var(--shell-bg);
+    border: 1px solid var(--shell-border);
+    border-radius: var(--radius-outer);
+    padding: 0.3rem;
+    box-shadow: var(--shadow-ambient);
+    min-width: 0;
+    transition:
+      transform 180ms var(--ease-out),
+      border-color 180ms var(--ease-out);
+  }
+
+  .project-shell[hidden] {
+    display: none;
+  }
+
+  .project-shell.is-entering {
+    animation: project-card-enter 200ms var(--ease-out) both;
+    animation-delay: calc(var(--stagger, 0) * 30ms);
+  }
+
+  .project-shell:active {
+    transform: scale(0.99);
+  }
+
+  .project-rim {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-outer);
+    padding: 1px;
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--taiko-red) 38%, transparent),
+      color-mix(in srgb, var(--taiko-blue) 26%, transparent) 42%,
+      transparent 72%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms var(--ease-out);
+  }
+
+  .project-core {
+    position: relative;
+    z-index: 1;
+    background: var(--core-bg);
+    border: 1px solid var(--core-border);
+    box-shadow: var(--core-highlight);
+    border-radius: var(--radius-inner);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.9rem;
+    padding: 1.05rem 1.1rem;
+    min-width: 0;
+    transition: border-color 180ms var(--ease-out);
+  }
+
+  .project-shell:has(.card-primary-link:focus-visible) .project-core {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  :global([data-filtered='false']) .project-shell--lead {
+    grid-column: 1 / -1;
+  }
+
+  :global([data-filtered='false']) .project-shell--lead .project-core {
+    padding: 1.25rem 1.35rem;
+    gap: 1.05rem;
+    overflow: hidden;
+  }
+
+  :global([data-filtered='false']) .project-shell--lead .project-core::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--taiko-red) 0%, var(--taiko-blue) 100%);
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .card-index {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .card-index--featured {
+    color: var(--taiko-gold);
+  }
+
+  .card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .card-featured-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+    color: var(--taiko-gold);
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+    border: 1px solid color-mix(in srgb, var(--taiko-gold) 35%, transparent);
+    background: color-mix(in srgb, var(--taiko-gold) 8%, transparent);
+  }
+
+  .card-year {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .card-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .card-title {
+    margin: 0 0 0.4rem;
+    font-size: 1.04rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+
+  :global([data-filtered='false']) .project-shell--lead .card-title {
+    font-size: 1.18rem;
+  }
+
+  .card-primary-link {
+    text-decoration: none;
+    color: inherit;
+    transition: color 180ms var(--ease-out);
+  }
+
+  .card-primary-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-inner);
+  }
+
+  .card-primary-link:focus-visible {
+    outline: none;
+  }
+
+  .card-summary {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .card-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.85rem;
+    min-width: 0;
+  }
+
+  .card-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .card-stack li::before {
+    content: '#';
+    color: var(--border);
+    margin-right: 0.12rem;
+  }
+
+  .card-stack li.card-stack-more::before {
+    content: '';
+    margin-right: 0;
+  }
+
+  .card-stack-more {
+    color: var(--text-muted);
+    opacity: 0.8;
+  }
+
+  .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin-left: auto;
+  }
+
+  .card-stars {
+    white-space: nowrap;
+  }
+
+  .card-external {
+    position: relative;
+    z-index: 2;
+    color: var(--accent);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .card-external:hover {
+    text-decoration: underline;
+  }
+
+  .card-arrow {
+    display: inline-block;
+    color: var(--text-muted);
+    transition:
+      transform 180ms var(--ease-out),
+      color 180ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .project-shell:hover .project-rim {
+      opacity: 1;
+    }
+
+    .project-shell:hover .project-core {
+      border-color: color-mix(in srgb, var(--accent) 42%, var(--core-border));
+    }
+
+    .project-shell:hover .card-primary-link {
+      color: var(--accent);
+    }
+
+    .project-shell:hover .card-arrow {
+      transform: translateX(3px);
+      color: var(--accent);
+    }
+  }
+
+  @media (max-width: 680px) {
+    :global([data-filtered='false']) .project-shell--lead {
+      grid-column: auto;
+    }
+
+    :global([data-filtered='false']) .project-shell--lead .project-core {
+      padding: 1.05rem 1.1rem;
+      gap: 0.9rem;
+    }
+
+    :global([data-filtered='false']) .project-shell--lead .card-title {
+      font-size: 1.04rem;
+    }
+  }
+
+  @keyframes project-card-enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-shell,
+    .project-core,
+    .project-rim,
+    .card-primary-link,
+    .card-arrow {
+      transition: none;
+    }
+
+    .project-shell.is-entering {
+      animation: none;
+    }
+
+    .project-shell:active {
+      transform: none;
+    }
+  }
+</style>

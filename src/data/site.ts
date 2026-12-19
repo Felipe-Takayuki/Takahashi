@@ -21,6 +21,11 @@ export const SITE = {
   language: 'pt-BR',
   headline:
     'Desenvolvedor focado em sistemas enxutos, ferramentas self-hosted, plataformas web/dados e integração entre visão computacional, edge e software de produto.',
+  subheadline:
+    'Construo software enxuto — de binários únicos em Go a visão computacional rodando no campo.',
+  statusTag: 'GO · TS · PYTHON · EDGE',
+  originTag: 'MARÍLIA, SP // BR',
+  roleBadge: 'sistemas & edge',
   // Opcional: adicione seu e-mail público aqui se desejar exibi-lo na página inicial e no rodapé.
   // email: 'seu-email@exemplo.com',
   email: '',

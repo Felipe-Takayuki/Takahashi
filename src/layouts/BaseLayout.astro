@@ -1,5 +1,6 @@
 ---
-import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/jetbrains-mono';
 import '@/styles/global.css';
 
@@ -13,6 +14,7 @@ interface Props {
   description?: string;
   type?: 'website' | 'article';
   publishedTime?: Date;
+  narrow?: boolean;
 }
 
 const {
@@ -20,6 +22,7 @@ const {
   description = SITE.description,
   type = 'website',
   publishedTime,
+  narrow = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://felipetakahashi.com');
@@ -76,9 +79,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://felipeta
   </head>
   <body>
     <MinsahBar />
+    <div class="ambient-stage" aria-hidden="true"></div>
     <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
     <Header />
-    <main id="conteudo-principal" class="container">
+    <main id="conteudo-principal" class:list={['container', { 'container--prose': narrow }]}>
       <slot />
     </main>
     <Footer />

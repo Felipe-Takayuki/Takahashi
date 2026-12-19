@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import ProjectRow from '@/components/ProjectRow.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
 import InfinityAvatar from '@/components/InfinityAvatar.astro';
+import MinsahGlyph from '@/components/MinsahGlyph.astro';
 import { SITE } from '@/data/site';
 import { getSnapshotSyncedAt, getSortedProjects, PROJECT_CATEGORIES } from '@/utils/projects';
 
@@ -14,36 +15,49 @@ const syncedLabel = syncedAt ? syncedAt.slice(0, 10) : null;
   <section id="sobre" class="intro" aria-labelledby="sobre-heading">
     <div class="intro-layout">
       <div class="intro-content">
-        <p class="intro-kicker mono">{SITE.handle} · {SITE.location}</p>
+        <p class="section-eyebrow mono">
+          <MinsahGlyph />
+          <span>{SITE.handle} · {SITE.location}</span>
+        </p>
         <h1 id="sobre-heading">{SITE.name}</h1>
+        <p class="intro-subheadline">{SITE.subheadline}</p>
 
         <div class="prose intro-prose">
           <p>
-            Sou desenvolvedor de software com foco em construir ferramentas objetivas, sistemas confiáveis e produtos que resolvem problemas concretos sem complexidade artificial.
+            Gosto de sistemas que dá para entender de ponta a ponta: serviços self-hosted em Go com SQLite em modo WAL, apps mobile offline-first e pipelines em Python/YOLO embarcados em Raspberry Pi para operação agrícola real.
           </p>
           <p>
-            Atuo do backend e infraestrutura self-hosted até aplicações web, mobile e integração com dispositivos de borda (edge) e visão computacional no setor agro. Tenho preferência por arquiteturas enxutas — como binários únicos em Go com SQLite embutido, APIs bem tipadas em TypeScript/Python e fluxos offline-first quando o ambiente exige resiliência.
+            No dia a dia uso Linux (Hyprland/Omarchy), crio ferramentas próprias para terminal e Android, curso Sistemas Inteligentes na FATEC Shunji Nishimura e toco Odaiko de Eisa (taiko de Okinawa) — de onde vêm as cores e a trama pixelada desta página.
           </p>
         </div>
 
-        <div class="intro-links mono">
-          <a href="#projetos">Ver projetos ↓</a>
-          <span aria-hidden="true">·</span>
-          <a href="/blog">Blog →</a>
-          <span aria-hidden="true">·</span>
-          <a href={SITE.links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <span aria-hidden="true">·</span>
-          <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          {
-            SITE.email && (
-              <>
-                <span aria-hidden="true">·</span>
-                <a href={`mailto:${SITE.email}`}>E-mail</a>
-              </>
-            )
-          }
-          <span aria-hidden="true">·</span>
-          <a href={SITE.links.rss}>RSS</a>
+        <div class="intro-actions">
+          <div class="island-group">
+            <a href="#projetos" class="island-btn island-btn--primary">
+              <span>Ver projetos</span>
+              <span class="island-icon island-icon--down" aria-hidden="true">↓</span>
+            </a>
+            <a href="/blog" class="island-btn">
+              <span>Ler o blog</span>
+              <span class="island-icon island-icon--right" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="intro-links mono">
+            <a href={SITE.links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <span aria-hidden="true">·</span>
+            <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            {
+              SITE.email && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <a href={`mailto:${SITE.email}`}>E-mail</a>
+                </>
+              )
+            }
+            <span aria-hidden="true">·</span>
+            <a href={SITE.links.rss}>RSS</a>
+          </div>
         </div>
       </div>
 
@@ -52,10 +66,14 @@ const syncedLabel = syncedAt ? syncedAt.slice(0, 10) : null;
   </section>
 
   <section id="projetos" class="home-section" aria-labelledby="projetos-heading">
-    <header class="projects-header">
+    <header class="section-head">
+      <p class="section-eyebrow mono">
+        <MinsahGlyph />
+        <span>01 // PROJETOS</span>
+      </p>
       <h2 id="projetos-heading">Projetos</h2>
       <p class="projects-lead">
-        Seleção de ferramentas open source, sistemas self-hosted, aplicações web/mobile e resumo institucional de projetos privados em que atuo.
+        Seleção de ferramentas open source, sistemas self-hosted, apps mobile e casos privados de visão computacional.
       </p>
     </header>
 
@@ -75,8 +93,12 @@ const syncedLabel = syncedAt ? syncedAt.slice(0, 10) : null;
       }
     </div>
 
-    <div data-project-list>
-      {projects.map((project) => <ProjectRow project={project} />)}
+    <div class="projects-grid" data-project-list data-filtered="false">
+      {
+        projects.map((project, idx) => (
+          <ProjectCard project={project} index={idx + 1} isLead={idx === 0} />
+        ))
+      }
     </div>
 
     {
@@ -89,34 +111,61 @@ const syncedLabel = syncedAt ? syncedAt.slice(0, 10) : null;
   </section>
 
   <section id="formacao" class="home-section" aria-labelledby="formacao-heading">
-    <h2 id="formacao-heading" class="section-heading byou-rule">Formação</h2>
-    <ul class="edu-list">
-      {
-        SITE.education.map((edu) => (
-          <li>
-            <strong>{edu.course}</strong> — {edu.institution}
-            <span class="edu-meta mono">
-              ({edu.status} · {edu.period})
-            </span>
-          </li>
-        ))
-      }
-    </ul>
+    <header class="section-head">
+      <p class="section-eyebrow mono">
+        <MinsahGlyph />
+        <span>02 // FORMAÇÃO</span>
+      </p>
+      <h2 id="formacao-heading">Formação</h2>
+    </header>
+
+    <div class="bezel-shell">
+      <ul class="bezel-core edu-list">
+        {
+          SITE.education.map((edu) => (
+            <li class="edu-row">
+              <div class="edu-main">
+                <strong class="edu-course">{edu.course}</strong>
+                <span class="edu-institution">{edu.institution}</span>
+              </div>
+              <span
+                class:list={[
+                  'badge',
+                  'edu-badge',
+                  { 'badge--accent': edu.period === 'Em andamento' },
+                ]}
+              >
+                {edu.status} · {edu.period}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </section>
 
   <section id="stack" class="home-section" aria-labelledby="stack-heading">
-    <h2 id="stack-heading" class="section-heading byou-rule">Ferramentas e Stack</h2>
+    <header class="section-head">
+      <p class="section-eyebrow mono">
+        <MinsahGlyph />
+        <span>03 // ARSENAL</span>
+      </p>
+      <h2 id="stack-heading">Ferramentas e Stack</h2>
+    </header>
+
     <div class="toolbox-grid">
       {
         SITE.toolbox.map((group) => (
-          <section class="toolbox-card">
-            <h3 class="toolbox-title mono">{group.group}</h3>
-            <ul class="toolbox-items mono">
-              {group.items.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </section>
+          <div class="bezel-shell toolbox-shell">
+            <section class="bezel-core toolbox-card">
+              <h3 class="toolbox-title mono">{group.group}</h3>
+              <ul class="toolbox-items mono">
+                {group.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </section>
+          </div>
         ))
       }
     </div>
@@ -129,14 +178,14 @@ const syncedLabel = syncedAt ? syncedAt.slice(0, 10) : null;
   }
 
   .intro {
-    margin-bottom: 3rem;
+    margin-bottom: 3.25rem;
   }
 
   .intro-layout {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 1.75rem;
+    gap: 2rem;
   }
 
   .intro-content {
@@ -144,24 +193,147 @@ const syncedLabel = syncedAt ? syncedAt.slice(0, 10) : null;
     min-width: 0;
   }
 
-  .intro-kicker {
-    font-size: 0.78rem;
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.05em;
     color: var(--text-muted);
-    margin-bottom: 0.5rem;
+    margin: 0 0 0.55rem;
+  }
+
+  .intro h1 {
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    margin-bottom: 0.65rem;
+  }
+
+  .intro-subheadline {
+    font-size: 1.08rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--text);
+    max-width: 56ch;
+    margin-bottom: 1.05rem;
   }
 
   .intro-prose {
-    max-width: 65ch;
+    max-width: 62ch;
     color: var(--text-muted);
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .intro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.25rem;
+  }
+
+  .island-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .island-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.34rem 0.38rem 0.34rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--core-border);
+    background: var(--core-bg);
+    box-shadow: var(--core-highlight), var(--shadow-ambient);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    transition:
+      transform 180ms var(--ease-out),
+      border-color 180ms var(--ease-out),
+      color 180ms var(--ease-out),
+      background-color 180ms var(--ease-out);
+  }
+
+  .island-btn:active {
+    transform: scale(0.97);
+  }
+
+  .island-btn--primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    box-shadow: var(--shadow-ambient);
+  }
+
+  .island-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1;
+    color: var(--text-muted);
+    transition:
+      transform 180ms var(--ease-out),
+      color 180ms var(--ease-out),
+      border-color 180ms var(--ease-out);
+  }
+
+  .island-btn--primary .island-icon {
+    background: color-mix(in srgb, var(--bg) 18%, transparent);
+    border-color: color-mix(in srgb, var(--bg) 28%, transparent);
+    color: var(--bg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .island-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .island-btn:hover .island-icon {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    .island-btn--primary:hover {
+      background: color-mix(in srgb, var(--accent) 90%, var(--text));
+      border-color: color-mix(in srgb, var(--accent) 90%, var(--text));
+      color: var(--bg);
+    }
+
+    .island-btn--primary:hover .island-icon {
+      color: var(--bg);
+      border-color: color-mix(in srgb, var(--bg) 38%, transparent);
+    }
+
+    .island-btn:hover .island-icon--down {
+      transform: translateY(2px);
+    }
+
+    .island-btn:hover .island-icon--right {
+      transform: translateX(2px);
+    }
   }
 
   .intro-links {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.65rem;
-    font-size: 0.82rem;
+    gap: 0.55rem;
+    font-size: 0.8rem;
     color: var(--text-muted);
   }
 
@@ -175,36 +347,29 @@ const syncedLabel = syncedAt ? syncedAt.slice(0, 10) : null;
   }
 
   .home-section + .home-section {
-    margin-top: 3rem;
+    margin-top: 3.25rem;
   }
 
-  .projects-header {
-    margin-bottom: 1.15rem;
+  .section-head {
+    margin-bottom: 1rem;
   }
 
-  .projects-header h2,
-  .section-heading {
-    font-size: 1.1875rem;
-    margin: 0 0 0.55rem;
-  }
-
-  .section-heading {
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border);
+  .section-head h2 {
+    font-size: 1.25rem;
+    margin: 0 0 0.4rem;
   }
 
   .projects-lead {
     color: var(--text-muted);
     margin-bottom: 0;
+    max-width: 64ch;
   }
 
   .filter-bar {
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.15rem;
   }
 
   .filter-btn {
@@ -216,12 +381,22 @@ const syncedLabel = syncedAt ? syncedAt.slice(0, 10) : null;
     background: transparent;
     color: var(--text-muted);
     cursor: pointer;
-    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    transition:
+      transform 160ms var(--ease-out),
+      border-color 160ms var(--ease-out),
+      color 160ms var(--ease-out),
+      background-color 160ms var(--ease-out);
   }
 
-  .filter-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+  .filter-btn:active {
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
   }
 
   .filter-btn.is-active {
@@ -231,11 +406,18 @@ const syncedLabel = syncedAt ? syncedAt.slice(0, 10) : null;
   }
 
   .filter-btn.is-rippling {
-    animation: taiko-ripple 0.45s ease-out;
+    animation: taiko-ripple 0.45s var(--ease-out);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
   }
 
   .sync-note {
-    margin-top: 1.5rem;
+    margin-top: 1.35rem;
     margin-bottom: 0;
     font-size: 0.76rem;
     color: var(--text-muted);
@@ -247,16 +429,41 @@ const syncedLabel = syncedAt ? syncedAt.slice(0, 10) : null;
     margin: 0;
   }
 
-  .edu-list li {
-    padding-block: 0.6rem;
-    border-bottom: 1px solid var(--border);
+  .edu-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.9rem 1.1rem;
   }
 
-  .edu-meta {
-    display: inline-block;
-    margin-left: 0.35rem;
-    font-size: 0.78rem;
+  .edu-row + .edu-row {
+    border-top: 1px solid var(--border);
+  }
+
+  .edu-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.55rem;
+    min-width: 0;
+  }
+
+  .edu-course {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .edu-institution {
     color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  .edu-institution::before {
+    content: '— ';
+    color: var(--border);
   }
 
   .toolbox-grid {
@@ -265,18 +472,22 @@ const syncedLabel = syncedAt ? syncedAt.slice(0, 10) : null;
     gap: 0.9rem;
   }
 
+  .toolbox-shell {
+    min-width: 0;
+    height: 100%;
+  }
+
   .toolbox-card {
     display: flex;
     flex-direction: column;
+    height: 100%;
     padding: 1rem 1.1rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
+    min-width: 0;
   }
 
   .toolbox-title {
     margin: 0 0 0.75rem;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -305,12 +516,18 @@ const syncedLabel = syncedAt ? syncedAt.slice(0, 10) : null;
     white-space: nowrap;
   }
 
-  @media (max-width: 560px) {
+  @media (max-width: 680px) {
     .intro-layout {
       flex-direction: column-reverse;
-      gap: 1.15rem;
+      gap: 1.25rem;
     }
 
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
     .toolbox-grid {
       grid-template-columns: 1fr;
     }
@@ -318,29 +535,98 @@ const syncedLabel = syncedAt ? syncedAt.slice(0, 10) : null;
     .toolbox-items li {
       white-space: normal;
     }
+
+    .edu-institution::before {
+      content: '';
+    }
+
+    .edu-main {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .island-btn,
+    .island-icon,
+    .filter-btn {
+      transition: none;
+    }
+
+    .island-btn:active,
+    .filter-btn:active {
+      transform: none;
+    }
+
+    .filter-btn.is-rippling {
+      animation: none;
+    }
   }
 </style>
 
 <script is:inline>
   (() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = window.matchMedia('(pointer: fine)');
+
+    const list = document.querySelector('[data-project-list]');
     const buttons = document.querySelectorAll('[data-filter]');
-    const rows = document.querySelectorAll('[data-project-list] [data-category]');
+    const cards = Array.from(document.querySelectorAll('[data-project-list] [data-project-card]'));
+
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-filter');
+        const target = btn.getAttribute('data-filter') ?? 'all';
         buttons.forEach((b) => {
           const active = b === btn;
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-pressed', String(active));
         });
-        btn.classList.remove('is-rippling');
-        void btn.offsetWidth;
-        btn.classList.add('is-rippling');
-        rows.forEach((row) => {
-          const cat = row.getAttribute('data-category');
-          row.hidden = target !== 'all' && cat !== target;
+
+        if (!reducedMotion.matches) {
+          btn.classList.remove('is-rippling');
+          void btn.offsetWidth;
+          btn.classList.add('is-rippling');
+        }
+
+        if (!(list instanceof HTMLElement)) return;
+        list.setAttribute('data-filtered', String(target !== 'all'));
+
+        const visibleCards = [];
+        cards.forEach((card) => {
+          if (!(card instanceof HTMLElement)) return;
+          const cat = card.getAttribute('data-category');
+          const shouldHide = target !== 'all' && cat !== target;
+          card.hidden = shouldHide;
+          card.classList.remove('is-entering');
+          if (!shouldHide) {
+            visibleCards.push(card);
+          }
         });
+
+        if (!reducedMotion.matches && visibleCards.length > 0) {
+          void list.offsetWidth;
+          visibleCards.forEach((card, visibleIndex) => {
+            card.style.setProperty('--stagger', String(Math.min(visibleIndex, 6)));
+            card.classList.add('is-entering');
+          });
+        }
       });
     });
+
+    if (list instanceof HTMLElement && finePointer.matches && !reducedMotion.matches) {
+      list.addEventListener('pointermove', (event) => {
+        if (!(event.target instanceof Element)) return;
+        const card = event.target.closest('[data-project-card]');
+        if (!(card instanceof HTMLElement)) return;
+        const rim = card.querySelector('.project-rim');
+        if (!(rim instanceof HTMLElement)) return;
+
+        const rect = card.getBoundingClientRect();
+        const mx = event.clientX - rect.left;
+        const my = event.clientY - rect.top;
+        rim.style.setProperty('--mx', `${mx.toFixed(1)}px`);
+        rim.style.setProperty('--my', `${my.toFixed(1)}px`);
+      });
+    }
   })();
 </script>

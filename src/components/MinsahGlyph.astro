@@ -1,0 +1,47 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  class:list={['minsah-glyph', className]}
+  width="28"
+  height="6"
+  viewBox="0 0 28 6"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  <!-- Motivo tradicional 5 (Itsu) -->
+  <rect class="minsah-red" x="1" y="0.5" width="2.5" height="2.5" />
+  <rect class="minsah-red" x="6" y="0.5" width="2.5" height="2.5" />
+  <rect class="minsah-red" x="11" y="0.5" width="2.5" height="2.5" />
+  <rect class="minsah-red" x="3.5" y="3" width="2.5" height="2.5" />
+  <rect class="minsah-red" x="8.5" y="3" width="2.5" height="2.5" />
+
+  <!-- Motivo tradicional 4 (Yo) -->
+  <rect class="minsah-blue" x="17" y="0.5" width="2.5" height="2.5" />
+  <rect class="minsah-blue" x="22" y="0.5" width="2.5" height="2.5" />
+  <rect class="minsah-blue" x="19.5" y="3" width="2.5" height="2.5" />
+  <rect class="minsah-blue" x="24.5" y="3" width="2.5" height="2.5" />
+</svg>
+
+<style>
+  .minsah-glyph {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+    opacity: 0.88;
+  }
+
+  .minsah-red {
+    fill: var(--taiko-red);
+  }
+
+  .minsah-blue {
+    fill: var(--taiko-blue);
+  }
+</style>

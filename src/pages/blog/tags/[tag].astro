@@ -23,12 +23,13 @@ const { tag, posts } = Astro.props;
 <BaseLayout
   title={`#${tag} · Blog · ${SITE.name}`}
   description={`Artigos marcados com a tag #${tag}.`}
+  narrow
 >
   <p class="back-link mono">
     <a href="/blog">← Todos os artigos</a>
   </p>
 
-  <header class="page-header">
+  <header class="page-header byou-rule">
     <h1>Tag: <span class="mono tag-accent">#{tag}</span></h1>
     <p class="page-lead mono">
       {posts.length} {posts.length === 1 ? 'artigo encontrado' : 'artigos encontrados'}
@@ -58,7 +59,6 @@ const { tag, posts } = Astro.props;
   .page-header {
     padding-bottom: 1.25rem;
     margin-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border);
   }
 
   .tag-accent {

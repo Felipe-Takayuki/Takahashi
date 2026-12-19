@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PostRow from '@/components/PostRow.astro';
+import MinsahGlyph from '@/components/MinsahGlyph.astro';
 import { SITE } from '@/data/site';
 import { getAllTags, getPublishedPosts } from '@/utils/blog';
 
@@ -20,8 +21,13 @@ const years = Array.from(postsByYear.keys()).sort((a, b) => b - a);
 <BaseLayout
   title={`Blog · ${SITE.name}`}
   description="Notas técnicas, experimentos self-hosted, decisões de arquitetura e aprendizados em engenharia de software."
+  narrow
 >
   <header class="page-header">
+    <p class="page-eyebrow mono">
+      <MinsahGlyph />
+      <span>Caderno técnico</span>
+    </p>
     <div class="blog-heading">
       <h1>Blog</h1>
       <a href="/rss.xml" class="rss-link mono">RSS ↗</a>
@@ -33,7 +39,7 @@ const years = Array.from(postsByYear.keys()).sort((a, b) => b - a);
 
   {
     tags.length > 0 && (
-      <section class="tags-section" aria-label="Filtrar por tag">
+      <section class="tags-section byou-rule" aria-label="Filtrar por tag">
         <ul class="tag-list">
           {tags.map(({ tag, count }) => (
             <li>
@@ -73,6 +79,17 @@ const years = Array.from(postsByYear.keys()).sort((a, b) => b - a);
     margin-bottom: 1.5rem;
   }
 
+  .page-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+
   .blog-heading {
     display: flex;
     align-items: baseline;
@@ -98,7 +115,6 @@ const years = Array.from(postsByYear.keys()).sort((a, b) => b - a);
   .tags-section {
     padding-bottom: 1.25rem;
     margin-bottom: 2rem;
-    border-bottom: 1px solid var(--border);
   }
 
   .tag-count {
