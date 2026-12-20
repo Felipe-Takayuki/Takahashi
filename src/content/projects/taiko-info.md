@@ -19,3 +19,5 @@ Uma VPS com 512 MB de RAM ou um Raspberry Pi parado na estante já dão conta do
 O listener roda como daemon usando `whatsmeow`. A primeira autenticação acontece via QR Code no próprio terminal, com reconexão automática quando a sessão cai e filtro rígido por `GroupJID` para ignorar conversas de fora. Tudo que entra no grupo vai direto para o SQLite em modo WAL.
 
 Uma vez por semana o extrator coleta as mensagens pendentes e envia para a API REST do Google Gemini com um schema JSON estrito, devolvendo título, descrição e data de cada ensaio ou apresentação dentro de uma transação atômica. Sem parsing frágil de texto. Na ponta final, um servidor `net/http` com `html/template` embutido via `embed` entrega o mural responsivo em dark mode, além de um endpoint JSON e uma rota de healthcheck.
+
+Na prática, isso resolveu um incômodo bem real do dia a dia. Entre treinos, apresentações e eventos para arrecadação de fundos, o grupo acaba cheio de fotos de treino, e achar um prazo antigo no histórico virava uma busca sem fim. Agora basta abrir o mural.
