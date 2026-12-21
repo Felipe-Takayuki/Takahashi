@@ -1,5 +1,5 @@
 ---
-title: "Monitoramento de Pragas (QGIS)"
+title: "Bicudos - Monitoramento de Pragas"
 summary: "App Flutter offline-first e API Node/TypeScript com PostgreSQL/PostGIS para registrar pragas em campo com GPS e levar tudo direto para o QGIS."
 role: "Autor"
 category: "AgTech & IA"
